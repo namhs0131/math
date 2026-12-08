@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>봉인된 폐교실: 황금 간식 금고를 되찾아라! (극한 공포판)</title>
+<style>
+  :root {
+    --bg-dark: #030204;
+    --panel-bg: #110b0d;
+    --blood: #a80000;
+    --blood-bright: #ff2a2a;
+    --gold: #ffd54f;
+    --bone: #ffffff;
+    --rust: #5c1c16;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: '궁서체', '궁서', 'Gungsuh', 'Batang', '바탕', serif;
+    font-weight: 700;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    color: var(--bone);
+    min-height: 100vh;
+    overflow-x: hidden;
+    user-select: none;
+    cursor: crosshair;
+  }
+
+  .horror-title {
+    font-weight: 900;
+    letter-spacing: 1px;
+    color: #ff4747;
+    text-shadow: 0 0 14px rgba(255, 0, 0, 0.85), 2px 3px 0 #000;
+  }
+
+  .math-num {
+    font-weight: 900;
+    color: #fff2b2;
+    background: #590d0d;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #ff6666;
+    display: inline-block;
+  }
+
+  @keyframes violentShake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-25px, 14px) rotate(-3deg); }
+    25% { transform: translate(25px, -14px) rotate(3deg); }
+    40% { transform: translate(-20px, -12px) rotate(-2deg); }
+    55% { transform: translate(20px, 12px) rotate(2deg); }
+    70% { transform: translate(-14px, 8px); }
+    85% { transform: translate(12px, -6px); }
+  }
+  .shake-screen { animation: violentShake 0.75s ease-in-out; }
+
+  /* ★ 1. 마우스 커서를 정확히 따라다니며 비추는 곳만 보여주는 진짜 손전등 암흑 마스크 ★ */
+  #flashlight-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 95; /* 문제 카드(z-index: 20)보다 위에 위치해 손전등이 비추는 곳만 보임 */
+    background: radial-gradient(
+      circle 185px at var(--fx, 50vw) var(--fy, 50vh),
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.15) 55%,
+      rgba(0, 0, 0, 0.94) 82%,
+      rgba(0, 0, 0, 0.995) 100%
+    );
+    will-change: background;
+  }
+  #flashlight-layer.wide {
+    background: radial-gradient(
+      circle 270px at var(--fx, 50vw) var(--fy, 50vh),
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.12) 60%,
+      rgba(0, 0, 0, 0.93) 86%,
+      rgba(0, 0, 0, 0.995) 100%
+    );
+  }
+
+  /* 손전등 유리 테두리 빛 번짐 효과 */
+  #flashlight-ring {
+    position: fixed;
+    width: 370px;
+    height: 370px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 96;
+    transform: translate(-50%, -50%);
+    left: var(--fx, 50vw);
+    top: var(--fy, 50vh);
+    box-shadow: inset 0 0 45px rgba(255, 240, 200, 0.18);
+    will-change: left, top;
+  }
+  #flashlight-ring.wide {
+    width: 540px;
+    height: 540px;
+  }
+
+  /* ★ 2. 귀여움 0% 극사실주의 귀신 갑툭튀 레이어 ★ */
+  @keyframes jumpScareSlam {
+    0% {
+      transform: translate(-50%, -50%) scale(0.18) rotate(-8deg);
+      filter: contrast(2.4) brightness(0.45) drop-shadow(0 0 45px #000);
+      opacity: 0.6;
+    }
+    7% {
+      transform: translate(-48%, -52%) scale(1.42) rotate(3deg);
+      filter: contrast(2.6) brightness(1.15) drop-shadow(0 0 70px rgba(255, 0, 0, 1));
+      opacity: 1;
+    }
+    22% {
+      transform: translate(-53%, -48%) scale(1.55) rotate(-3deg);
+      filter: contrast(2.8) brightness(0.85) drop-shadow(0 0 75px #000);
+    }
+    45% {
+      transform: translate(-49%, -51%) scale(1.65) rotate(2deg);
+      filter: contrast(2.5) brightness(1.1) drop-shadow(0 0 65px rgba(220, 0, 0, 1));
+    }
+    82% {
+      transform: translate(-50%, -50%) scale(1.72) rotate(-1deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1.9) rotate(0deg);
+      opacity: 0;
+    }
+  }
+
+  #ghost-apparition {
+    position: fixed;
+    width: 500px;
+    height: 580px;
+    max-width: 96vw;
+    pointer-events: none;
+    z-index: 260;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.18);
+    opacity: 0;
+    text-align: center;
+  }
+  #ghost-apparition.show {
+    animation: jumpScareSlam 1.7s cubic-bezier(0.12, 1, 0.3, 1) forwards;
+  }
+  #ghost-label {
+    background: rgba(95, 0, 0, 0.96);
+    color: #fff2b2;
+    padding: 6px 20px;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    border: 2px solid #ff4d4d;
+    display: inline-block;
+    margin-top: -18px;
+    box-shadow: 0 0 25px #000;
+  }
+
+  @keyframes strobeFlash {
+    0% { background: rgba(255, 255, 255, 0.9); }
+    7% { background: rgba(0, 0, 0, 0.98); }
+    16% { background: rgba(190, 0, 0, 0.8); }
+    30% { background: rgba(0, 0, 0, 0.95); }
+    48% { background: rgba(150, 0, 0, 0.68); }
+    100% { background: rgba(0, 0, 0, 0); }
+  }
+  #blood-flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 250;
+    opacity: 0;
+  }
+  #blood-flash.show {
+    opacity: 1;
+    animation: strobeFlash 1.7s ease-out forwards;
+  }
+
+  /* 3번째 오답 시 발동되는 10초 봉인 페널티 오버레이 */
+  #penalty-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background: rgba(15, 0, 3, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+  }
+  .penalty-box {
+    border: 3px solid #ff2a2a;
+    background: #1f0508;
+    padding: 32px 28px;
+    border-radius: 12px;
+    max-width: 520px;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+  }
+
+  /* 상단 HUD (손전등 어둠 위에서 항상 확인 가능하도록 z-index: 120) */
+  .hud {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: #0a0507;
+    border-bottom: 2px solid var(--rust);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.95);
+  }
+
+  .stage-pill {
+    background: #470a0a;
+    color: #ffd6d6;
+    border: 1px solid #ff4d4d;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+
+  .reward-pill {
+    background: #332400;
+    color: var(--gold);
+    border: 1px solid #ffb300;
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+
+  .timer-box {
+    font-size: 1.3rem;
+    color: #ff4d4d;
+    border: 2px solid var(--blood);
+    padding: 4px 12px;
+    border-radius: 6px;
+    background: #2b0606;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .timer-penalty-flash {
+    background: #ff0000 !important;
+    color: #ffffff !important;
+    transform: scale(1.2);
+  }
+
+  .code-slots {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .slot {
+    width: 30px;
+    height: 34px;
+    border: 1px dashed #994444;
+    background: #1a0f12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #888;
+    border-radius: 4px;
+  }
+  .slot.unlocked {
+    border: 2px solid #ff4d4d;
+    color: #ffffff;
+    background: #800000;
+  }
+
+  .hud-controls {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .btn-hud {
+    background: #2b161a;
+    color: #ffffff;
+    border: 1px solid #8c3737;
+    padding: 7px 11px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .btn-hud:hover { background: #4d1920; border-color: #ff4d4d; }
+
+  .container {
+    max-width: 980px;
+    margin: 24px auto;
+    padding: 0 16px 80px;
+    position: relative;
+    z-index: 20;
+  }
+
+  /* 인트로 화면 */
+  .intro-card {
+    background: var(--panel-bg);
+    border: 2px solid var(--rust);
+    border-radius: 10px;
+    padding: 34px 24px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(140, 0, 0, 0.45);
+    position: relative;
+    z-index: 150;
+  }
+  .intro-card h1 {
+    font-size: 2.45rem;
+    margin-bottom: 12px;
+  }
+  .mission-banner {
+    background: linear-gradient(90deg, rgba(80,55,0,0.45), rgba(130,0,0,0.45), rgba(80,55,0,0.45));
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px auto 22px;
+    max-width: 720px;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 1.15rem;
+    color: #fff8e1;
+    word-break: keep-all;
+  }
+  .mission-banner b { color: var(--gold); }
+  .input-group {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .input-group input {
+    background: #1c1013;
+    border: 2px solid #8c3737;
+    color: #ffffff;
+    padding: 11px 14px;
+    font-size: 1.15rem;
+    border-radius: 6px;
+    width: 195px;
+  }
+  .btn-start {
+    background: linear-gradient(180deg, #a80000 0%, #570000 100%);
+    color: #ffffff;
+    border: 2px solid #ff4d4d;
+    padding: 14px 36px;
+    font-size: 1.45rem;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(255, 0, 0, 0.6);
+  }
+  .btn-start:hover { transform: scale(1.03); background: #c20000; }
+
+  /* 방 입장 음성 전용 화면 (자막 없음) */
+  .story-interlude {
+    position: relative;
+    z-index: 140;
+    background: #120b0d;
+    border: 2px solid #992626;
+    border-radius: 12px;
+    padding: 46px 28px;
+    text-align: center;
+    box-shadow: 0 0 45px rgba(180, 0, 0, 0.45);
+    word-break: keep-all;
+  }
+  .teacher-badge {
+    display: inline-block;
+    background: #470f0f;
+    color: #ffd6d6;
+    border: 1px solid #a63232;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 1.12rem;
+    margin-bottom: 18px;
+  }
+  .story-interlude-title {
+    font-size: 2.2rem;
+    color: #ff5252;
+    margin-bottom: 24px;
+  }
+  .voice-wave-box {
+    background: #1c1215;
+    border: 1px solid #662424;
+    padding: 28px 20px;
+    border-radius: 10px;
+    max-width: 560px;
+    margin: 0 auto 26px;
+  }
+  .speaking-indicator {
+    color: #ffcccc;
+    font-size: 1.3rem;
+    line-height: 1.7;
+  }
+  .interlude-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .btn-replay-voice {
+    background: #2b161a;
+    color: #ffd6d6;
+    border: 1px solid #8c3737;
+    padding: 13px 22px;
+    font-size: 1.15rem;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .btn-replay-voice:hover { background: #451c22; }
+  .btn-reveal-problem {
+    background: #8f0000;
+    color: #ffffff;
+    border: 2px solid #ff5c5c;
+    padding: 14px 30px;
+    font-size: 1.3rem;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(255, 50, 50, 0.5);
+  }
+  .btn-reveal-problem:hover { background: #b80000; }
+
+  /* 제1관 → 제2관 연결 금고 화면 */
+  .gate-screen {
+    position: relative;
+    z-index: 145;
+    background: #140b0e;
+    border: 2px solid #ff3333;
+    border-radius: 12px;
+    padding: 38px 26px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(200, 0, 0, 0.5);
+    word-break: keep-all;
+  }
+  .gate-input-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 22px 0;
+    flex-wrap: wrap;
+  }
+  .gate-digit {
+    width: 48px;
+    height: 56px;
+    text-align: center;
+    font-size: 1.6rem;
+    background: #211216;
+    color: #fff2b2;
+    border: 2px solid #a62b2b;
+    border-radius: 8px;
+  }
+
+  /* 게임 그리드 (손전등 마스크 z-index: 95 아래에 위치해 손전등으로 비춰야 보임) */
+  .game-grid {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 20px;
+    align-items: start;
+    position: relative;
+    z-index: 20;
+  }
+  @media (max-width: 780px) {
+    .game-grid { grid-template-columns: 1fr; }
+  }
+
+  .room-card {
+    background: #1a1114;
+    border: 2px solid #752828;
+    border-radius: 10px;
+    padding: 26px;
+    position: relative;
+    word-break: keep-all;
+  }
+  .room-badge {
+    display: inline-block;
+    background: #470f0f;
+    color: #ff9999;
+    border: 1px solid #a62626;
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+  }
+  .room-title {
+    font-size: 1.95rem;
+    color: #ff5959;
+    margin-bottom: 12px;
+  }
+  .wall-whisper {
+    color: #ff9e9e;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+  .problem-box {
+    background: #261a1e;
+    border-left: 5px solid #ff3333;
+    padding: 22px;
+    font-size: 1.32rem;
+    line-height: 1.95;
+    color: #ffffff;
+    margin-bottom: 18px;
+    border-radius: 0 8px 8px 0;
+  }
+  .svg-clue {
+    background: #1f1619;
+    border: 1px solid #753030;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 14px 0;
+    text-align: center;
+  }
+
+  .lock-panel {
+    position: relative;
+    background: #211317;
+    border: 1px solid #8c3232;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .lock-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .strike-badge {
+    background: #3d0808;
+    border: 1px solid #ff4d4d;
+    color: #ffcccc;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .numpad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .num-btn {
+    background: #381b21;
+    color: #ffffff;
+    border: 1px solid #993d3d;
+    padding: 12px 0;
+    font-size: 1.3rem;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .num-btn:hover:not(:disabled) { background: #7a1818; border-color: #ff5c5c; }
+  .num-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .hint-area {
+    position: relative;
+    margin-top: 14px;
+  }
+  .btn-hint {
+    background: #291417;
+    color: #ffcccc;
+    border: 1px dashed #994d4d;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.05rem;
+  }
+  .hint-text {
+    margin-top: 10px;
+    padding: 14px 16px;
+    background: #3b1212;
+    border: 1px solid #8c2b2b;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 1.18rem;
+    line-height: 1.75;
+    display: none;
+  }
+
+  /* 우측 생존자 수첩 & 보상 진행도 */
+  .memo-panel {
+    position: relative;
+    background: #1c1316;
+    border: 1px solid #6e2f2f;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .progress-card {
+    background: #261909;
+    border: 1px solid #b38600;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .progress-bar-bg {
+    width: 100%;
+    height: 12px;
+    background: #140d05;
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 8px 0 4px;
+    border: 1px solid #664d00;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6f00, #ffd54f);
+    transition: width 0.4s ease;
+  }
+  .memo-panel h3 {
+    color: #ff9999;
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+  .memo-panel textarea {
+    width: 100%;
+    height: 200px;
+    background: #140c0e;
+    color: #ffffff;
+    border: 1px solid #6b2e2e;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 1.1rem;
+    resize: vertical;
+    line-height: 1.65;
+  }
+
+  .end-screen {
+    position: relative;
+    z-index: 150;
+    background: var(--panel-bg);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 0 50px rgba(255, 193, 7, 0.35);
+  }
+  .cert-box {
+    border: 3px double var(--gold);
+    background: linear-gradient(180deg, #261a08 0%, #1c0f12 100%);
+    padding: 24px;
+    margin: 20px auto;
+    max-width: 520px;
+    border-radius: 10px;
+    line-height: 1.9;
+    font-size: 1.22rem;
+    color: #ffffff;
+  }
+
+  .teacher-btn {
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    z-index: 200;
+    background: #1c1013;
+    color: #cccccc;
+    border: 1px solid #666;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .hidden { display: none !important; }
+  .status-msg {
+    margin-top: 10px;
+    font-size: 1.2rem;
+    min-height: 26px;
+    color: #ff6666;
+  }
+</style>
+</head>
+<body>
+
+<div id="flashlight-layer" class="hidden"></div>
+<div id="flashlight-ring" class="hidden"></div>
+<div id="blood-flash"></div>
+
+<!-- 극사실주의 공포 귀신 갑툭튀 컨테이너 -->
+<div id="ghost-apparition">
+  <div id="ghost-svg-holder"></div>
+  <div id="ghost-label">원혼</div>
+</div>
+
+<!-- 3번째 오답 시 발동되는 10초 봉인 페널티 창 -->
+<div id="penalty-overlay" class="hidden">
+  <div class="penalty-box">
+    <h2 class="horror-title" style="font-size:2.2rem; margin-bottom:12px;">⚠️ 오답 3회 누적! 저주 발동!</h2>
+    <p style="font-size:1.25rem; line-height:1.8; color:#ffffff; margin-bottom:16px;">
+      무분별하게 숫자를 누른 대가로 악령이 자물쇠를 얼려버렸습니다!<br>
+      <b style="color:#ff5252;">남은 제한 시간 3분(180초) 즉시 차감</b> 및 <b style="color:#ffd54f;">10초간 입력 봉인</b>!
+    </p>
+    <div style="font-size:2.4rem; color:#ff4d4d; margin:12px 0;" id="penalty-countdown">10초 남음</div>
+    <p style="font-size:1.05rem; color:#ffcccc;">(연습장에 계산식을 정확히 푼 뒤 다시 도전하세요!)</p>
+  </div>
+</div>
+
+<!-- 상단 HUD (손전등 ON/OFF 버튼 제거 완료) -->
+<header id="hud" class="hud hidden">
+  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+    <div class="stage-pill" id="stage-pill">제1관 · 구관 봉인실</div>
+    <div class="reward-pill" id="reward-pill">🎁 금고 해제율: 0%</div>
+    <div class="timer-box" id="timer">45:00</div>
+    <div class="code-slots" id="code-slots">
+      <div class="slot" id="slot-0">?</div>
+      <div class="slot" id="slot-1">?</div>
+      <div class="slot" id="slot-2">?</div>
+      <div class="slot" id="slot-3">?</div>
+      <div class="slot" id="slot-4">?</div>
+      <div class="slot" id="slot-5">?</div>
+    </div>
+  </div>
+  <div class="hud-controls">
+    <button class="btn-hud" onclick="toggleBeam()">🔆 손전등 빛 넓히기</button>
+    <button class="btn-hud" id="sound-btn" onclick="toggleSound()">🔊 공포음 최대</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- 1. 인트로 화면 -->
+  <section id="intro-section" class="intro-card">
+    <h1 class="horror-title">봉인된 구관: 빼앗긴 보물 금고를 열어라!</h1>
+    <p style="color:#ff8080; font-size:1.25rem; margin-bottom:10px;">"손전등 불빛이 비추는 곳만 볼 수 있다... 어둠 속을 조심하라..."</p>
+
+    <div class="mission-banner">
+      <div>🎯 <b>왜 이 암호들을 풀어야 하는가? (생존 및 보상 미션)</b></div>
+      <div>1. 방학식 전날 밤, 악령이 우리 반의 <b>[황금 간식·보상 교환권 금고]</b>를 잠가 버렸습니다.</div>
+      <div>2. <b>제1관(6문제)</b>과 <b>제2관(6문제)</b>의 암호를 모두 돌파하면 <b>[공식 탈출 & 보상 교환 인증서]</b>가 발급됩니다!</div>
+      <div>3. <span style="color:#ff8080;"><b>[경고]</b></span> 손전등을 움직여 어둠 속 문제를 해독하세요. 숫자를 <b>3번 잘못 누르면 시간 3분 차감 + 10초 잠금 페널티</b>가 발동합니다!</div>
+    </div>
+
+    <div class="input-group">
+      <input type="text" id="student-id" placeholder="학번 (예: 20415)" maxlength="10" />
+      <input type="text" id="student-name" placeholder="이름 입력" maxlength="10" />
+    </div>
+    <button class="btn-start" onclick="startGame()">보물 금고 탈환 시작하기</button>
+    <p style="margin-top:14px; font-size:1rem; color:#ffcccc;">※ 기기 스피커 볼륨을 크게 켜두세요! 귀신과 비명이 동시에 덮칩니다.</p>
+  </section>
+
+  <!-- 2. 방 입장 음성 전용 화면 (자막 없음) -->
+  <section id="story-interlude" class="story-interlude hidden">
+    <div class="teacher-badge" id="interlude-badge">🕯️ 제1관 · 1번 방 입장</div>
+    <h2 class="story-interlude-title horror-title" id="interlude-title">제1실: 피 묻은 매점 영수증</h2>
+    <div class="voice-wave-box">
+      <div class="speaking-indicator" id="speaking-indicator">🎙️ 어둠 속에서 낮고 섬뜩한 목소리가 들려옵니다...<br><span style="font-size:1.05rem; color:#ff9999;">(자막이 없으니 귀를 기울여 방의 사연을 잘 들으세요)</span></div>
+    </div>
+    <div class="interlude-actions">
+      <button class="btn-replay-voice" onclick="replayCurrentStory()">🔊 음성 안내 다시 듣기</button>
+      <button class="btn-reveal-problem" id="btn-reveal-problem" onclick="enterProblemView()">📜 설명을 다 들었으니 문제 보기</button>
+    </div>
+  </section>
+
+  <!-- 3. 메인 문제 풀이 화면 (손전등이 비추는 곳만 보임) -->
+  <section id="play-section" class="game-grid hidden">
+    <div class="room-card" id="room-card">
+      <div class="room-badge" id="room-badge">제1관 · ROOM 1 / 6</div>
+      <h2 class="room-title horror-title" id="room-title">제1실: 피 묻은 매점 영수증</h2>
+      <p class="wall-whisper" id="wall-whisper">"계산이 틀리면... 보상도 탈출도 물거품이 돼..."</p>
+
+      <div class="problem-box" id="problem-content"></div>
+      <div class="svg-clue hidden" id="svg-clue"></div>
+
+      <div class="lock-panel">
+        <div class="lock-header-row">
+          <div style="font-size:1.2rem; color:#ffffff;">🔑 이 방의 한 자리 비밀번호를 누르세요:</div>
+          <div class="strike-badge" id="strike-badge">⚠️ 오답 경고: 0 / 3</div>
+        </div>
+        <div class="numpad" id="numpad"></div>
+        <div class="status-msg" id="status-msg"></div>
+      </div>
+
+      <div class="hint-area">
+        <button class="btn-hint" onclick="revealHint()">👻 어둠 속 속삭임 듣기 (힌트 보기)</button>
+        <div class="hint-text" id="hint-text"></div>
+      </div>
+    </div>
+
+    <aside class="memo-panel">
+      <div class="progress-card">
+        <div style="color:#ffd54f; font-size:1.05rem;">🏆 황금 간식 금고 해제 현황</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <div style="font-size:0.95rem; color:#fff8e1; text-align:right;" id="progress-text">0 / 12 관문 돌파 (0%)</div>
+      </div>
+
+      <h3>📓 생존자 계산 수첩</h3>
+      <p style="font-size:0.95rem; color:#ffcccc; margin-bottom:8px;">손전등을 비춰가며 계산식을 적으세요!</p>
+      <textarea id="scratchpad" placeholder="여기에 연립방정식, 부등식, 도형, 확률 계산을 자유롭게 적으세요..."></textarea>
+    </aside>
+  </section>
+
+  <!-- 4. 제1관 탈출 번호로 제2관 문 여는 중간 금고 화면 -->
+  <section id="gate-section" class="gate-screen hidden">
+    <div class="teacher-badge">🔐 제1관 탈출 완료 (50% 해제) · 제2관 봉인 문</div>
+    <h2 class="horror-title" style="font-size:2.2rem; margin-bottom:14px;">지하 비밀 실험실의 철문</h2>
+    <p style="font-size:1.28rem; line-height:1.9; max-width:660px; margin:0 auto; color:#ffffff;">
+      제1관의 6개 방에서 해독한 <b>6자리 방탈출 번호</b>를 순서대로 입력해야<br>
+      보상 금고가 숨겨진 <b>[제2관: 지하 비밀 실험실 (6문제)]</b>의 철문이 열립니다!
+    </p>
+    <div class="gate-input-row">
+      <input type="text" class="gate-digit" id="g-0" maxlength="1" inputmode="numeric" />
+      <input type="text" class="gate-digit" id="g-1" maxlength="1" inputmode="numeric" />
+      <input type="text" class="gate-digit" id="g-2" maxlength="1" inputmode="numeric" />
+      <input type="text" class="gate-digit" id="g-3" maxlength="1" inputmode="numeric" />
+      <input type="text" class="gate-digit" id="g-4" maxlength="1" inputmode="numeric" />
+      <input type="text" class="gate-digit" id="g-5" maxlength="1" inputmode="numeric" />
+    </div>
+    <p style="font-size:1.05rem; color:#fff2b2; margin-bottom:18px;">(힌트: 방금 모은 1관 비밀번호는 <span id="stage1-hint-code"></span> 입니다)</p>
+    <button class="btn-start" onclick="unlockStage2Gate()">제2관 봉인 해제하기</button>
+    <div class="status-msg" id="gate-msg"></div>
+  </section>
+
+  <!-- 5. 최종 탈출 성공 & 보상 인증서 화면 -->
+  <section id="end-section" class="end-screen hidden">
+    <h1 class="horror-title" id="end-title" style="font-size:2.4rem; color:#ffd54f;">🏆 황금 금고 봉인 해제! 최종 탈출 성공!</h1>
+    <p id="end-desc" style="font-size:1.3rem; margin-top:10px; color:#ffffff;">12개의 저주를 모두 풀고 우리 반의 황금 보상 금고를 되찾았습니다!</p>
+    <div class="cert-box" id="cert-box"></div>
+    <button class="btn-hud" style="font-size:1.2rem; padding:10px 24px;" onclick="playWomanCrying(); setTimeout(()=>location.reload(), 600);">처음부터 다시 하기</button>
+  </section>
+</main>
+
+<button class="teacher-btn" onclick="openTeacherMenu()">🔒 교사용 정답</button>
+
+<script>
+  /* ================= 1. 사운드 엔진 (비명 + 귀신 100% 동시 출력 보장) ================= */
+  let audioCtx = null;
+  let masterGain = null;
+  let bgmGainNode = null;
+  let sfxGainNode = null;
+  let screamGainNode = null;
+  let soundEnabled = true;
+  let bgmTimer = null;
+  let clockTimer = null;
+  let whisperTimer = null;
+  let suddenJumpTimer = null;
+  let clockTickToggle = false;
+  let stepIndex = 0;
+  let whisperIdx = 0;
+  let speechQueueCancelled = false;
+
+  const eerieNotes = [
+    196.00, 207.65, 196.00, 138.59,
+    146.83, 116.54, 110.00, 98.00
+  ];
+
+  const creepyWhispers = [
+    "뒤를 돌아보지 마...",
+    "손전등 불빛 밖을 보지 마...",
+    "네 등 뒤에 누군가 서 있어...",
+    "세 번 틀리면... 끝장이야...",
+    "발소리가 바로 뒤까지 왔어..."
+  ];
+
+  let cachedVoices = [];
+  if ('speechSynthesis' in window) {
+    cachedVoices = window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = () => {
+      cachedVoices = window.speechSynthesis.getVoices();
+    };
+  }
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    if (masterGain) return;
+
+    const compressor = audioCtx.createDynamicsCompressor();
+    compressor.threshold.setValueAtTime(-6, audioCtx.currentTime);
+    compressor.knee.setValueAtTime(12, audioCtx.currentTime);
+    compressor.ratio.setValueAtTime(12, audioCtx.currentTime);
+    compressor.attack.setValueAtTime(0.001, audioCtx.currentTime);
+    compressor.release.setValueAtTime(0.15, audioCtx.currentTime);
+
+    masterGain = audioCtx.createGain();
+    masterGain.gain.setValueAtTime(1.5, audioCtx.currentTime);
+
+    bgmGainNode = audioCtx.createGain();
+    bgmGainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
+
+    sfxGainNode = audioCtx.createGain();
+    sfxGainNode.gain.setValueAtTime(1.55, audioCtx.currentTime);
+
+    screamGainNode = audioCtx.createGain();
+    screamGainNode.gain.setValueAtTime(2.2, audioCtx.currentTime);
+
+    bgmGainNode.connect(compressor);
+    sfxGainNode.connect(compressor);
+    screamGainNode.connect(compressor);
+    compressor.connect(masterGain);
+    masterGain.connect(audioCtx.destination);
+
+    startCleanHorrorBGM();
+  }
+
+  function startCleanHorrorBGM() {
+    const now = audioCtx.currentTime;
+    const padFreqs = [
+      { f: 65.41, vol: 0.26 },
+      { f: 98.00, vol: 0.15 },
+      { f: 130.81, vol: 0.17 },
+      { f: 138.59, vol: 0.13 }
+    ];
+
+    padFreqs.forEach((item, idx) => {
+      const osc = audioCtx.createOscillator();
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(item.f, now);
+
+      lfo.type = 'sine';
+      lfo.frequency.setValueAtTime(0.16 + idx * 0.04, now);
+      lfoGain.gain.setValueAtTime(1.6, now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      gain.gain.setValueAtTime(item.vol, now);
+
+      osc.connect(gain);
+      gain.connect(bgmGainNode);
+
+      osc.start();
+      lfo.start();
+    });
+
+    bgmTimer = setInterval(() => {
+      if (!soundEnabled || !audioCtx) return;
+      const t = audioCtx.currentTime;
+      const freq = eerieNotes[stepIndex % eerieNotes.length];
+
+      [freq, freq * 2].forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, t);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.98, t + 1.3);
+
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.26 : 0.13, t + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.38);
+
+        osc.connect(gain);
+        gain.connect(bgmGainNode);
+        osc.start(t);
+        osc.stop(t + 1.42);
+      });
+
+      stepIndex++;
+    }, 1200);
+  }
+
+  /* ★ 3. 귀신과 정확히 같은 프레임에 0.001초 지연 없이 터지는 충격 비명음 ★ */
+  function playMegaJumpScareSync() {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    const fireSound = () => {
+      const t = audioCtx.currentTime;
+
+      // 1) 즉각 폭발 금속 파열 노이즈
+      const bufLen = Math.floor(audioCtx.sampleRate * 0.85);
+      const noiseBuf = audioCtx.createBuffer(1, bufLen, audioCtx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) {
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.25));
+      }
+      const noiseSrc = audioCtx.createBufferSource();
+      noiseSrc.buffer = noiseBuf;
+
+      const bp = audioCtx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(2200, t);
+      bp.Q.setValueAtTime(0.9, t);
+
+      const nGain = audioCtx.createGain();
+      nGain.gain.setValueAtTime(1.0, t);
+      nGain.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+
+      noiseSrc.connect(bp);
+      bp.connect(nGain);
+      nGain.connect(screamGainNode);
+      noiseSrc.start(t);
+
+      // 2) 가슴을 때리는 초저음 서브베이스 쿵
+      const sub = audioCtx.createOscillator();
+      const subGain = audioCtx.createGain();
+      sub.type = 'sine';
+      sub.frequency.setValueAtTime(195, t);
+      sub.frequency.exponentialRampToValueAtTime(24, t + 0.75);
+      subGain.gain.setValueAtTime(1.0, t);
+      subGain.gain.exponentialRampToValueAtTime(0.001, t + 0.8);
+      sub.connect(subGain);
+      subGain.connect(screamGainNode);
+      sub.start(t);
+      sub.stop(t + 0.82);
+
+      // 3) 6중 불협화음 원혼 비명 스윕
+      [880, 945, 1320, 1410, 1980, 2640].forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i % 2 === 0 ? 'sawtooth' : 'square';
+        osc.frequency.setValueAtTime(f * 0.85, t);
+        osc.frequency.linearRampToValueAtTime(f * 1.25, t + 0.1);
+        osc.frequency.exponentialRampToValueAtTime(f * 0.34, t + 1.35);
+
+        const lp = audioCtx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(3600, t);
+
+        gain.gain.setValueAtTime(0.34, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 1.4);
+
+        osc.connect(lp);
+        lp.connect(gain);
+        gain.connect(screamGainNode);
+        osc.start(t);
+        osc.stop(t + 1.42);
+      });
+    };
+
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().then(fireSound);
+    } else {
+      fireSound();
+    }
+  }
+
+  function scheduleSuddenJumpScare() {
+    clearTimeout(suddenJumpTimer);
+    if (document.getElementById('play-section').classList.contains('hidden')) return;
+
+    const randomDelay = 8000 + Math.floor(Math.random() * 11000);
+    suddenJumpTimer = setTimeout(() => {
+      if (document.getElementById('play-section').classList.contains('hidden')) return;
+      const monster = horrorMonsters[monsterIndex % horrorMonsters.length];
+      monsterIndex++;
+      triggerGhostScare(window.innerWidth / 2, window.innerHeight / 2, monster);
+      scheduleSuddenJumpScare();
+    }, randomDelay);
+  }
+
+  function startProblemTensionEffects() {
+    stopProblemTensionEffects();
+
+    clockTimer = setInterval(() => {
+      if (!soundEnabled || !audioCtx) return;
+      const t = audioCtx.currentTime;
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(clockTickToggle ? 1180 : 880, t);
+      osc.frequency.exponentialRampToValueAtTime(175, t + 0.045);
+
+      gain.gain.setValueAtTime(0.55, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+
+      osc.connect(gain);
+      gain.connect(sfxGainNode);
+      osc.start(t);
+      osc.stop(t + 0.06);
+
+      if (!clockTickToggle) {
+        [0, 0.24].forEach((off, i) => {
+          const hb = audioCtx.createOscillator();
+          const hbGain = audioCtx.createGain();
+          hb.type = 'sine';
+          hb.frequency.setValueAtTime(i === 0 ? 82 : 64, t + off);
+          hb.frequency.exponentialRampToValueAtTime(28, t + off + 0.2);
+          hbGain.gain.setValueAtTime(0.45, t + off);
+          hbGain.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.22);
+          hb.connect(hbGain);
+          hbGain.connect(bgmGainNode);
+          hb.start(t + off);
+          hb.stop(t + off + 0.24);
+        });
+      }
+
+      clockTickToggle = !clockTickToggle;
+    }, 1000);
+
+    whisperTimer = setInterval(() => {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      if (window.speechSynthesis.speaking) return;
+
+      const text = creepyWhispers[whisperIdx % creepyWhispers.length];
+      whisperIdx++;
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.pitch = 0.42;
+      utter.rate = 0.72;
+      utter.volume = 1.0;
+      window.speechSynthesis.speak(utter);
+    }, 14000);
+
+    scheduleSuddenJumpScare();
+  }
+
+  function stopProblemTensionEffects() {
+    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
+    if (whisperTimer) { clearInterval(whisperTimer); whisperTimer = null; }
+    if (suddenJumpTimer) { clearTimeout(suddenJumpTimer); suddenJumpTimer = null; }
+  }
+
+  function playWomanCrying() {
+    initAudio();
+    if (!soundEnabled || !audioCtx) return;
+    const t = audioCtx.currentTime;
+
+    const sobPhases = [
+      { start: 0.0, dur: 0.40, fStart: 680, fEnd: 450, peak: 0.55 },
+      { start: 0.44, dur: 0.48, fStart: 600, fEnd: 360, peak: 0.48 }
+    ];
+
+    sobPhases.forEach((p) => {
+      const osc = audioCtx.createOscillator();
+      const vibrato = audioCtx.createOscillator();
+      const vibGain = audioCtx.createGain();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(p.fStart, t + p.start);
+      osc.frequency.exponentialRampToValueAtTime(p.fEnd, t + p.start + p.dur);
+
+      vibrato.type = 'sine';
+      vibrato.frequency.setValueAtTime(6.5, t + p.start);
+      vibGain.gain.setValueAtTime(20, t + p.start);
+      vibrato.connect(vibGain);
+      vibGain.connect(osc.frequency);
+
+      const formant = audioCtx.createBiquadFilter();
+      formant.type = 'bandpass';
+      formant.frequency.setValueAtTime(840, t + p.start);
+      formant.Q.setValueAtTime(3.5, t + p.start);
+
+      const env = audioCtx.createGain();
+      env.gain.setValueAtTime(0.0001, t + p.start);
+      env.gain.linearRampToValueAtTime(p.peak, t + p.start + 0.08);
+      env.gain.exponentialRampToValueAtTime(0.0001, t + p.start + p.dur);
+
+      osc.connect(formant);
+      formant.connect(env);
+      env.connect(sfxGainNode);
+
+      osc.start(t + p.start);
+      vibrato.start(t + p.start);
+
+      osc.stop(t + p.start + p.dur + 0.03);
+      vibrato.stop(t + p.start + p.dur + 0.03);
+    });
+  }
+
+  function stopTeacherVoice() {
+    speechQueueCancelled = true;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    if (bgmGainNode && audioCtx && soundEnabled) {
+      bgmGainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
+    }
+  }
+
+  function speakHorrorVoice(text) {
+    const indicator = document.getElementById('speaking-indicator');
+    if (!soundEnabled || !('speechSynthesis' in window)) {
+      if (indicator) indicator.innerHTML = "🔇 음소거 상태입니다. [문제 보기]를 눌러 진행하세요.";
+      return;
+    }
+
+    stopTeacherVoice();
+    speechQueueCancelled = false;
+
+    if (indicator) {
+      indicator.innerHTML = "🎙️ 어둠 속에서 낮고 섬뜩한 목소리가 들려옵니다...<br><span style='font-size:1.05rem; color:#ff9999;'>(자막이 없으니 귀를 기울여 방의 사연을 잘 들으세요!)</span>";
+    }
+    if (bgmGainNode && audioCtx) {
+      bgmGainNode.gain.setValueAtTime(0.35, audioCtx.currentTime);
+    }
+
+    const voices = window.speechSynthesis.getVoices().length > 0
+      ? window.speechSynthesis.getVoices()
+      : cachedVoices;
+    const koVoices = voices.filter(v => v.lang.includes('ko'));
+    const eerieVoice = koVoices.find(v =>
+      v.name.includes('InJoon') || v.name.includes('Hyunsu') || v.name.includes('Male') || v.name.includes('Google') || v.name.includes('SunHi')
+    ) || koVoices[0];
+
+    const clauses = text
+      .split(/(?<=[.?!…])\s+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+
+    let idx = 0;
+
+    function speakNextClause() {
+      if (speechQueueCancelled || !soundEnabled) return;
+      if (idx >= clauses.length) {
+        if (bgmGainNode && audioCtx && soundEnabled) {
+          bgmGainNode.gain.setValueAtTime(1.0, audioCtx.currentTime);
+        }
+        if (indicator) {
+          indicator.innerHTML = "✅ 음성이 멈췄습니다.<br><span style='font-size:1.05rem; color:#fff2b2;'>이제 [설명을 다 들었으니 문제 보기]를 누르세요.</span>";
+        }
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(clauses[idx]);
+      utter.lang = 'ko-KR';
+      if (eerieVoice) utter.voice = eerieVoice;
+
+      utter.pitch = 0.50;
+      utter.rate = 0.78;
+      utter.volume = 1.0;
+
+      utter.onend = () => {
+        idx++;
+        setTimeout(speakNextClause, 340);
+      };
+      utter.onerror = () => {
+        idx++;
+        setTimeout(speakNextClause, 200);
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    speakNextClause();
+  }
+
+  function playDoorCreak() {
+    initAudio();
+    if (!soundEnabled || !audioCtx) return;
+    const t = audioCtx.currentTime;
+    [95, 138.59].forEach((freq) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.45, t + 0.75);
+
+      gain.gain.setValueAtTime(0.55, t);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+
+      osc.connect(gain);
+      gain.connect(sfxGainNode);
+      osc.start(t);
+      osc.stop(t + 0.82);
+    });
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    if (masterGain) {
+      masterGain.gain.setValueAtTime(soundEnabled ? 1.5 : 0, audioCtx.currentTime);
+    }
+    if (!soundEnabled) {
+      stopTeacherVoice();
+    }
+    document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 공포음 최대' : '🔇 음소거';
+  }
+
+  /* ================= 2. 귀여움 0% 극사실주의 공포 귀신 4종 SVG ================= */
+  const horrorMonsters = [
+    {
+      name: "폐교의 원혼",
+      svg: `<svg viewBox="0 0 320 380" width="460" height="520">
+        <defs>
+          <radialGradient id="ghSkin1" cx="50%" cy="38%" r="54%">
+            <stop offset="0%" stop-color="#c9c2b8"/>
+            <stop offset="45%" stop-color="#5e5750"/>
+            <stop offset="85%" stop-color="#1c1817"/>
+            <stop offset="100%" stop-color="#030203"/>
+          </radialGradient>
+        </defs>
+        <ellipse cx="160" cy="190" rx="150" ry="180" fill="#020102" opacity="0.97"/>
+        <!-- 헝클어진 젖은 머리카락 -->
+        <path d="M44,115 C18,200 8,295 4,378 L68,374 C74,292 84,220 90,170 L230,170 C236,220 246,292 252,374 L316,378 C312,295 302,200 276,115 C262,22 58,22 44,115 Z" fill="#040304"/>
+        <!-- 비대칭으로 일그러진 해골형 두상 -->
+        <path d="M84,118 C78,154 85,186 96,210 C105,232 118,268 160,274 C202,268 215,232 224,210 C235,186 242,154 236,118 C228,48 92,48 84,118 Z" fill="url(#ghSkin1)"/>
+        <!-- 깊이 패인 주름과 핏줄 -->
+        <path d="M110,82 Q160,96 210,82 M118,94 Q160,106 202,94 M124,104 Q160,113 196,104" stroke="#241e1c" stroke-width="2.2" fill="none"/>
+        <path d="M102,72 L116,92 L110,104 M218,70 L203,90 L209,102" stroke="#6e0505" stroke-width="1.6" fill="none"/>
+        <!-- 깊게 패인 시커먼 안와 -->
+        <ellipse cx="122" cy="138" rx="30" ry="24" fill="#030001"/>
+        <ellipse cx="198" cy="138" rx="30" ry="24" fill="#030001"/>
+        <!-- 충혈된 흰자와 바늘처럼 수축된 동공 -->
+        <ellipse cx="122" cy="138" rx="17" ry="12" fill="#e0d2c8"/>
+        <ellipse cx="198" cy="138" rx="17" ry="12" fill="#e0d2c8"/>
+        <path d="M106,135 L116,138 M138,134 L128,138 M108,143 L117,140 M182,134 L192,138 M214,135 L204,138 M211,143 L203,140" stroke="#a80000" stroke-width="1.4"/>
+        <circle cx="122" cy="138" r="5.5" fill="#470202"/>
+        <circle cx="122" cy="138" r="2.1" fill="#000"/>
+        <circle cx="198" cy="138" r="5.5" fill="#470202"/>
+        <circle cx="198" cy="138" r="2.1" fill="#000"/>
+        <!-- 검붉은 피눈물 -->
+        <path d="M116,150 Q111,185 117,218 M129,149 Q133,176 128,202" stroke="#6e0000" stroke-width="3.4" fill="none"/>
+        <path d="M191,149 Q187,178 192,204 M204,150 Q209,186 202,220" stroke="#6e0000" stroke-width="3.4" fill="none"/>
+        <!-- 썩어 함몰된 코와 콧구멍 -->
+        <path d="M160,132 L150,178 L170,178 Z" fill="#241f1e"/>
+        <ellipse cx="153" cy="182" rx="4.5" ry="3" fill="#050203"/>
+        <ellipse cx="167" cy="182" rx="4.5" ry="3" fill="#050203"/>
+        <!-- 비명을 지르듯 비정상적으로 찢어진 입과 잇몸·치아 -->
+        <path d="M122,208 Q160,192 198,208 C206,238 192,266 160,268 C128,266 114,238 122,208 Z" fill="#040001"/>
+        <path d="M128,210 L134,223 L141,209 L148,224 L156,208 L164,224 L172,208 L179,223 L187,210" fill="#a89e91"/>
+        <path d="M134,258 L141,244 L149,260 L157,245 L165,260 L173,244 L181,258" fill="#998f82"/>
+        <path d="M124,218 Q117,248 123,272 M196,218 Q203,250 197,274" stroke="#7a0000" stroke-width="3.6" fill="none"/>
+        <!-- 얼굴을 가로지르는 헝클어진 머리카락 가닥 -->
+        <path d="M104,54 C90,118 96,192 88,272 M216,54 C230,118 224,192 232,275 M142,48 C135,94 141,128 133,160 M180,50 C188,98 181,132 187,164" stroke="#020102" stroke-width="5.5" fill="none"/>
+      </svg>`
+    },
+    {
+      name: "피에 굶주린 뱀파이어",
+      svg: `<svg viewBox="0 0 320 380" width="460" height="520">
+        <ellipse cx="160" cy="190" rx="150" ry="180" fill="#060103" opacity="0.97"/>
+        <polygon points="78,140 50,112 74,176" fill="#8f8980"/>
+        <polygon points="242,140 270,112 246,176" fill="#8f8980"/>
+        <!-- 광대가 돌출된 해골형 창백한 얼굴 -->
+        <path d="M82,110 L94,208 L160,274 L226,208 L238,110 C228,48 92,48 82,110 Z" fill="#bab3aa"/>
+        <path d="M82,114 Q120,70 160,105 Q200,70 238,114 C234,38 86,38 82,114 Z" fill="#060406"/>
+        <!-- 찢어진 미간 주름과 붉은 살의의 눈 -->
+        <path d="M96,122 L140,138 M224,122 L180,138" stroke="#120507" stroke-width="6"/>
+        <ellipse cx="122" cy="144" rx="20" ry="11" fill="#140000"/>
+        <ellipse cx="198" cy="144" rx="20" ry="11" fill="#140000"/>
+        <circle cx="122" cy="144" r="6.5" fill="#ff0d0d"/>
+        <circle cx="198" cy="144" r="6.5" fill="#ff0d0d"/>
+        <circle cx="122" cy="144" r="2" fill="#000"/>
+        <circle cx="198" cy="144" r="2" fill="#000"/>
+        <!-- 코와 뺨의 깊은 음영 -->
+        <path d="M160,138 L151,180 L169,180 Z" fill="#4f4842"/>
+        <path d="M96,166 Q114,195 108,220 M224,166 Q206,195 212,220" stroke="#36302d" stroke-width="4" fill="none"/>
+        <!-- 피가 흐르는 찢어진 입과 긴 송곳니 -->
+        <path d="M116,204 Q160,230 204,204 Q190,254 160,258 Q130,254 116,204 Z" fill="#140002"/>
+        <polygon points="128,208 136,244 144,210" fill="#f5efe6"/>
+        <polygon points="176,210 184,244 192,208" fill="#f5efe6"/>
+        <path d="M136,244 Q132,272 138,295 M184,244 Q188,275 182,298" stroke="#9e0000" stroke-width="4.2" fill="none"/>
+      </svg>`
+    },
+    {
+      name: "어둠의 군주 드라큘라",
+      svg: `<svg viewBox="0 0 320 380" width="460" height="520">
+        <polygon points="32,145 84,320 236,320 288,145 224,186 96,186" fill="#470000" stroke="#000" stroke-width="5"/>
+        <polygon points="24,140 78,335 242,335 296,140 268,154 224,302 96,302 52,154" fill="#050306"/>
+        <!-- 썩어가는 잿빛 해골형 드라큘라 두상 -->
+        <path d="M90,108 C88,165 108,232 160,260 C212,232 232,165 230,108 C222,46 98,46 90,108 Z" fill="#8f8880"/>
+        <path d="M90,108 Q130,66 160,98 Q190,66 230,108 C220,38 100,38 90,108 Z" fill="#08060a"/>
+        <path d="M104,120 L142,132 M216,120 L178,132" stroke="#0d080a" stroke-width="5"/>
+        <ellipse cx="124" cy="136" rx="18" ry="10.5" fill="#000"/>
+        <ellipse cx="196" cy="136" rx="18" ry="10.5" fill="#000"/>
+        <circle cx="124" cy="136" r="6" fill="#ff2200"/>
+        <circle cx="196" cy="136" r="6" fill="#ff2200"/>
+        <path d="M160,132 L152,172 L168,172 Z" fill="#3b3633"/>
+        <!-- 기괴하게 찢어진 입매와 송곳니 -->
+        <path d="M112,194 Q160,224 208,194" stroke="#120000" stroke-width="6" fill="none"/>
+        <polygon points="128,200 135,230 143,203" fill="#ebe4d8"/>
+        <polygon points="177,203 185,230 192,200" fill="#ebe4d8"/>
+        <path d="M135,230 L131,260 M185,230 L189,262" stroke="#8f0000" stroke-width="3.6"/>
+      </svg>`
+    },
+    {
+      name: "저주받은 지하실 미라",
+      svg: `<svg viewBox="0 0 320 380" width="460" height="520">
+        <ellipse cx="160" cy="190" rx="150" ry="180" fill="#050402" opacity="0.97"/>
+        <!-- 검게 썩은 미라 두상 -->
+        <path d="M86,112 C82,174 102,242 160,270 C218,242 238,174 234,112 C228,44 92,44 86,112 Z" fill="#3d3428"/>
+        <!-- 낡고 피 묻은 붕대 -->
+        <path d="M88,92 L232,108 L230,126 L86,110 Z" fill="#9c9078" stroke="#1c160f" stroke-width="3"/>
+        <path d="M86,154 L234,168 L231,188 L88,172 Z" fill="#8f836b" stroke="#1c160f" stroke-width="3"/>
+        <path d="M98,212 L222,226 L213,246 L106,232 Z" fill="#80745e" stroke="#1c160f" stroke-width="3"/>
+        <!-- 붕대 틈 사이 번뜩이는 황색 사안 -->
+        <ellipse cx="124" cy="138" rx="20" ry="14" fill="#050302"/>
+        <ellipse cx="196" cy="138" rx="20" ry="14" fill="#050302"/>
+        <circle cx="124" cy="138" r="5.5" fill="#ffaa00"/>
+        <circle cx="196" cy="138" r="5.5" fill="#ffaa00"/>
+        <circle cx="124" cy="138" r="2" fill="#000"/>
+        <circle cx="196" cy="138" r="2" fill="#000"/>
+        <!-- 붕대 사이로 드러난 부서진 치아 -->
+        <ellipse cx="160" cy="198" rx="30" ry="16" fill="#040100"/>
+        <path d="M140,189 L145,202 M154,187 L156,201 M168,188 L166,202 M180,190 L175,202" stroke="#b8ac95" stroke-width="3.2"/>
+      </svg>`
+    }
+  ];
+  let monsterIndex = 0;
+
+  /* ================= 4. 총 12문제 데이터 ================= */
+  const stage1Rooms = [
+    {
+      badge: "제1관 · ROOM 1 / 6 · 연립방정식",
+      title: "제1실: 피 묻은 매점 영수증",
+      teacherStory: "거기 누구니... 우리 반의 간식 보상 금고를 되찾으러 왔구나. 여기는 폐쇄된 구관 매점 창고야. 예전 겨울방학 전날 밤, 한 학생이 볼펜과 공책을 사고 영수증 한 장만 남긴 채 사라졌지. 영수증에 적힌 두 물건의 가격 차이를 알아내야 첫 번째 금고 잠금이 풀릴 거야.",
+      whisper: "\"손전등으로 문제지를 비춰봐... 계산이 틀리면 보상도 탈출도 물거품이 돼...\"",
+      problem: `구관 매점 바닥에 붉은 얼룩이 묻은 영수증이 떨어져 있습니다.<br><br>
+        "어제 볼펜(<span class="math-num">x</span>원) <span class="math-num">3</span>자루와 공책(<span class="math-num">y</span>원) <span class="math-num">2</span>권을 사고 총 <span class="math-num">5,200</span>원을 냈다.<br>
+        오늘 다시 가서 볼펜 <span class="math-num">1</span>자루와 공책 <span class="math-num">3</span>권을 사고 <span class="math-num">5,000</span>원을 냈다."<br><br>
+        <b>공책 1권의 가격에서 볼펜 1자루의 가격을 뺀 값</b>의 <b>백의 자리 숫자</b>가 첫 번째 비밀번호입니다.`,
+      svg: "",
+      answer: 6,
+      hint: "연립방정식 3x + 2y = 5200, x + 3y = 5000을 풀어보세요. 볼펜(x)은 800원, 공책(y)은 1,400원이 나옵니다. 두 가격의 차이를 구해 보세요!"
+    },
+    {
+      badge: "제1관 · ROOM 2 / 6 · 논리 넌센스",
+      title: "제2실: 눈을 가린 숫자의 저주",
+      teacherStory: "첫 번째 잠금이 해제됐구나... 여기는 옛날 2학년 4반 교실이야. 이곳에서 매일 밤 홀로 남던 반장이 칠판에 숫자 하나를 손톱으로 긁어 적다가 자취를 감췄어. 거꾸로 뒤집어도 똑바로 너를 노려보는 그 숫자를 찾아내렴.",
+      whisper: "\"위아래가 뒤집혀도... 나는 똑바로 너를 쳐다보고 있어...\"",
+      problem: `칠판 한가운데 손톱으로 긁어 쓴 수수께끼가 적혀 있습니다.<br><br>
+        "나는 <span class="math-num">0</span>부터 <span class="math-num">9</span>까지의 한 자리 자연수 중 하나다.<br>
+        허리띠를 졸라맨 것처럼 허리가 잘록하고, 두 눈을 동그랗게 뜨고 있다.<br>
+        나를 거꾸로 뒤집어 놓아도, 거울에 비춰 보아도 <b>여전히 똑같은 숫자</b>로 보인다."<br><br>
+        칠판이 가리키는 <b>이 숫자</b>는 무엇일까요? (단, <span class="math-num">0</span>은 제외합니다.)`,
+      svg: "",
+      answer: 8,
+      hint: "0을 제외한 한 자리 자연수 1~9 중에서 위아래가 대칭이고, 허리가 잘록하며 동그라미 두 개가 위아래로 붙어 있는 숫자를 떠올려 보세요!"
+    },
+    {
+      badge: "제1관 · ROOM 3 / 6 · 일차함수",
+      title: "제3실: 붉은 레이저의 좌표",
+      teacherStory: "여기는 구관 3층의 어두운 복도야... 벽면에 붉은 직선 하나가 지워지지 않고 남아 있지. 첫 번째 방에서 구했던 비밀번호를 기억해야 이 직선이 어디서 시작되었는지 알 수 있을 거야.",
+      whisper: "\"직선이 지나가는 길을 따라가야 금고 암호가 열려...\"",
+      problem: `어두운 복도 벽면에 붉은 직선 그래프가 그려져 있습니다.<br><br>
+        이 일차함수의 그래프는 두 점 <span class="math-num">(1, A)</span>와 <span class="math-num">(3, 10)</span>을 지납니다.<br>
+        (단, <span class="math-num">A</span>는 1번 방에서 구한 첫 번째 비밀번호입니다.)<br><br>
+        이 일차함수 그래프의 <b>y절편</b>이 세 번째 비밀번호입니다.`,
+      svg: `<svg width="260" height="150" viewBox="0 0 260 150">
+              <line x1="30" y1="130" x2="240" y2="130" stroke="#aaa" stroke-width="1.5"/>
+              <line x1="50" y1="10" x2="50" y2="145" stroke="#aaa" stroke-width="1.5"/>
+              <line x1="35" y1="115" x2="210" y2="20" stroke="#ff3333" stroke-width="2.5"/>
+              <circle cx="90" cy="86" r="4" fill="#ffffff"/>
+              <text x="96" y="92" fill="#ffffff" font-size="13">(1, A)</text>
+              <circle cx="170" cy="42" r="4" fill="#ffffff"/>
+              <text x="176" y="45" fill="#ffffff" font-size="13">(3, 10)</text>
+              <circle cx="50" cy="107" r="4" fill="#ff4d4d"/>
+              <text x="8" y="105" fill="#ffaaaa" font-size="12">y절편?</text>
+            </svg>`,
+      answer: 4,
+      hint: "1번 방의 답 A = 6이므로 두 점 (1, 6)과 (3, 10)을 지납니다. 기울기는 (10 - 6) ÷ (3 - 1) = 2입니다. 식 y = 2x + b에 (1, 6)을 대입해 b를 구하세요!"
+    },
+    {
+      badge: "제1관 · ROOM 4 / 6 · 피타고라스와 닮음",
+      title: "제4실: 깨진 거울 속 직각삼각형",
+      teacherStory: "조심해... 여기는 대형 거울이 놓인 구관 무용실이야. 거울 속에 세 배로 커진 삼각형의 가장 긴 변을 읽어내야만 지나갈 수 있어.",
+      whisper: "\"세 배로 커진 그림자가 빗변의 길이를 알고 있어...\"",
+      problem: `금 간 거울 속에 크기가 다른 두 직각삼각형이 비치고 있습니다.<br><br>
+        작은 직각삼각형에서 직각을 낀 두 변의 길이는 각각 <span class="math-num">3 cm</span>와 <span class="math-num">B cm</span>입니다.<br>
+        (단, <span class="math-num">B</span>는 3번 방에서 구한 세 번째 비밀번호입니다.)<br><br>
+        이 작은 직각삼각형과 <b>닮음비가 1 : 3</b>인 큰 직각삼각형의 <b>빗변의 길이</b>를 <span class="math-num">C cm</span>라 할 때, <b>C의 일의 자리 숫자</b>가 네 번째 비밀번호입니다.`,
+      svg: `<svg width="280" height="130" viewBox="0 0 280 130">
+              <polygon points="25,105 75,105 75,55" fill="none" stroke="#ff4d4d" stroke-width="2"/>
+              <text x="42" y="122" fill="#fff" font-size="12">3</text>
+              <text x="82" y="85" fill="#fff" font-size="12">B</text>
+              <polygon points="130,115 230,115 230,25" fill="none" stroke="#ff2a2a" stroke-width="2.5"/>
+              <text x="148" y="65" fill="#ffffff" font-size="13">빗변 C = ?</text>
+              <text x="148" y="129" fill="#eee" font-size="12">닮음비 1 : 3</text>
+            </svg>`,
+      answer: 5,
+      hint: "3번 방의 답 B = 4이므로 작은 직각삼각형의 두 변은 3cm, 4cm입니다. 피타고라스 정리에 의해 작은 빗변은 5cm이고, 닮음비가 1:3이므로 큰 빗변 C = 5 × 3 = 15cm입니다."
+    },
+    {
+      badge: "제1관 · ROOM 5 / 6 · 시간 넌센스",
+      title: "제5실: 멈춰버린 교실 벽시계",
+      teacherStory: "째깍, 째깍... 여기는 옛날 당직실이야. 이 방의 시계는 열두 시가 넘으면 다시 처음부터 새벽을 세기 시작하지. 벽시계가 가리키는 시각을 잘 생각해 봐.",
+      whisper: "\"여기서는 시간이 12를 넘어가면 다시 1로 돌아가...\"",
+      problem: `교실 앞면의 고장 난 아날로그 벽시계 아래에 붉은 글씨가 적혀 있습니다.<br><br>
+        "이 교실에서는 <span class="math-num">9</span>시에 <span class="math-num">4</span>시간을 더하면 <span class="math-num">1</span>시가 되고,<br>
+        <span class="math-num">10</span>시에 <span class="math-num">5</span>시간을 더하면 <span class="math-num">3</span>시가 된다."<br><br>
+        그렇다면 이 규칙대로 <b><span class="math-num">11</span>시에 <span class="math-num">3</span>시간을 더하면</b> 몇 시가 될까요?`,
+      svg: "",
+      answer: 2,
+      hint: "수학 연산이 아니라 실제 12시간제 벽시계를 떠올려 보세요! 밤 11시에서 3시간이 지나면 새벽 몇 시가 될까요?"
+    },
+    {
+      badge: "제1관 · ROOM 6 / 6 · 경우의 수와 확률",
+      title: "제6실: 마지막 핏빛 구슬 주머니",
+      teacherStory: "이제 제1관의 마지막 현관 앞이야... 검은 주머니 속 세 가지 색깔의 구슬에서 확률을 기약분수로 계산해 내면, 보상 금고가 숨겨진 지하 제2관으로 내려가는 문이 열릴 거야.",
+      whisper: "\"제1관의 마지막 관문이야... 분자와 분모를 더해서 문을 열어...\"",
+      problem: `제1관 출구 철문 앞 검은 주머니를 발견했습니다.<br><br>
+        주머니 속에 빨간 구슬 <span class="math-num">3</span>개, 파란 구슬 <span class="math-num">4</span>개, 노란 구슬 <span class="math-num">5</span>개가 들어 있습니다.<br>
+        이 주머니에서 임의로 구슬 <span class="math-num">1</span>개를 꺼낼 때, <b>빨간 구슬 또는 노란 구슬이 나올 확률</b>을 기약분수 <span class="math-num">q / p</span> (분자 q, 분모 p)로 나타내세요.<br><br>
+        이때 <b>p + q의 값</b>이 여섯 번째 비밀번호입니다.`,
+      svg: `<svg width="260" height="110" viewBox="0 0 260 110">
+              <rect x="20" y="15" width="220" height="80" rx="14" fill="#1a0d10" stroke="#992e2e" stroke-width="2"/>
+              <circle cx="55" cy="42" r="10" fill="#ff2a2a"/><circle cx="85" cy="42" r="10" fill="#ff2a2a"/><circle cx="115" cy="42" r="10" fill="#ff2a2a"/>
+              <circle cx="155" cy="42" r="10" fill="#3385ff"/><circle cx="185" cy="42" r="10" fill="#3385ff"/><circle cx="215" cy="42" r="10" fill="#3385ff"/><circle cx="55" cy="72" r="10" fill="#3385ff"/>
+              <circle cx="95" cy="72" r="10" fill="#ffcc00"/><circle cx="125" cy="72" r="10" fill="#ffcc00"/><circle cx="155" cy="72" r="10" fill="#ffcc00"/><circle cx="185" cy="72" r="10" fill="#ffcc00"/><circle cx="215" cy="72" r="10" fill="#ffcc00"/>
+            </svg>`,
+      answer: 5,
+      hint: "전체 구슬은 3 + 4 + 5 = 12개이고, 빨간 구슬 또는 노란 구슬은 3 + 5 = 8개입니다. 확률 8/12을 약분하면 2/3이므로 분모 p=3, 분자 q=2입니다."
+    }
+  ];
+
+  const stage2Rooms = [
+    {
+      badge: "제2관 · ROOM 1 / 6 · 일차부등식",
+      title: "지하 제1실: 독약이 든 양팔저울",
+      teacherStory: "황금 보상 금고가 있는 지하 실험실까지 내려왔구나... 부등식을 정확히 풀어야 금고의 일곱 번째 잠금이 풀릴 거야.",
+      whisper: "\"무게가 넘치면 천장이 무너져 내릴 거야...\"",
+      problem: `지하 실험실 책상 위에 오래된 양팔저울과 메모가 놓여 있습니다.<br><br>
+        "일차부등식 <span class="math-num">3x - 5 < x + 11</span> 을 만족시키는 <b>가장 큰 자연수 x</b>의 값이 이 방의 첫 번째 비밀번호다."<br><br>
+        부등식을 풀어 <b>가장 큰 자연수 x</b>를 찾으세요.`,
+      svg: "",
+      answer: 7,
+      hint: "3x - x < 11 + 5 를 정리하면 2x < 16, 즉 x < 8 이 됩니다. 8보다 작은 가장 큰 자연수는 무엇일까요?"
+    },
+    {
+      badge: "제2관 · ROOM 2 / 6 · 넌센스 추리 (1/3)",
+      title: "지하 제2실: 한자 모양의 함정",
+      teacherStory: "두 번째 방은 어두운 촛불의 방이야... 고정관념을 깨고 글자 모양 속에 숨은 칸의 개수를 세어보렴.",
+      whisper: "\"더하기만 하지 말고... 글자 모양을 잘 뜯어봐...\"",
+      problem: `벽면에 붉은 페인트로 이상한 수수께끼가 적혀 있습니다.<br><br>
+        "한자 <b>'밭 전(田)'</b> 자 안에는 작은 네모 칸이 모두 몇 개 들어 있을까?"<br><br>
+        (주의: 바깥 테두리 전체 큰 네모는 제외하고, 십자가 선으로 나뉜 <b>안쪽 작은 네모 칸의 개수</b>만 세어 누르세요!)`,
+      svg: "",
+      answer: 4,
+      hint: "한자 '밭 전(田)' 자를 종이에 직접 그려보세요! 가로선과 세로선으로 나뉜 안쪽 작은 사각형 칸은 몇 개일까요?"
+    },
+    {
+      badge: "제2관 · ROOM 3 / 6 · 이등변삼각형의 성질",
+      title: "지하 제3실: 기울어진 피라미드 석판",
+      teacherStory: "여기는 지하 제3실, 고대 도형의 방이야... 꼭지각의 크기를 이용해 밑각의 크기를 정확히 계산해야 석판이 열릴 거야.",
+      whisper: "\"두 밑각의 크기는 언제나 똑같아...\"",
+      problem: `석판에 새겨진 이등변삼각형 <span class="math-num">ABC</span>에서 <span class="math-num">AB = AC</span>입니다.<br><br>
+        꼭지각 <span class="math-num">∠A = 42°</span>일 때, 한 밑각 <span class="math-num">∠B</span>의 크기를 <span class="math-num">D°</span>라 하자.<br><br>
+        이때 <b>D의 일의 자리 숫자</b>가 세 번째 비밀번호입니다.`,
+      svg: `<svg width="240" height="140" viewBox="0 0 240 140">
+              <polygon points="120,18 65,122 175,122" fill="none" stroke="#ff4d4d" stroke-width="2.5"/>
+              <text x="114" y="14" fill="#fff" font-size="12">A (42°)</text>
+              <text x="48" y="134" fill="#fff2b2" font-size="12">B (D°)</text>
+              <text x="178" y="134" fill="#fff" font-size="12">C</text>
+              <line x1="87" y1="68" x2="97" y2="73" stroke="#ff9999" stroke-width="2"/>
+              <line x1="153" y1="68" x2="143" y2="73" stroke="#ff9999" stroke-width="2"/>
+            </svg>`,
+      answer: 9,
+      hint: "삼각형 내각의 합은 180°입니다. (180° - 42°) ÷ 2 = 138° ÷ 2 = 69° 이므로 D = 69입니다. 69의 일의 자리 숫자를 누르세요!"
+    },
+    {
+      badge: "제2관 · ROOM 4 / 6 · 넌센스 추리 (2/3)",
+      title: "지하 제4실: 꺼져버린 촛불의 방",
+      teacherStory: "네 번째 방은 낡은 사물함들이 늘어선 복도야... 아주 단순한 말장난의 함정을 눈치채면 쉽게 열릴 거야.",
+      whisper: "\"계산기를 두드리지 말고... 불이 꺼진 초가 어떻게 되는지 생각해 봐...\"",
+      problem: `철문 앞에 놓인 낡은 탁자 위에 다음과 같은 글이 적혀 있습니다.<br><br>
+        "어두운 지하실에 촛불 <span class="math-num">10</span>자루가 켜져 있었다.<br>
+        찬 바람이 불어와 그중 <span class="math-num">3</span>자루가 꺼졌다.<br>
+        잠시 뒤 창문을 닫지 않아 <span class="math-num">4</span>자루가 또 꺼졌다.<br>
+        나머지 켜져 있던 초들은 밤새 다 녹아 사라졌을 때, <b>다음 날 아침에 남아 있는 초는 모두 몇 자루</b>일까?"`,
+      svg: "",
+      answer: 7,
+      hint: "불이 켜져 있던 3자루는 밤새 다 녹아서 사라졌습니다! 바람에 불이 꺼져서 녹지 않고 그대로 남은 초(3자루 + 4자루)는 모두 몇 자루일까요?"
+    },
+    {
+      badge: "제2관 · ROOM 5 / 6 · 동전과 주사위 확률",
+      title: "지하 제5실: 운명의 동전과 주사위",
+      teacherStory: "이제 황금 보상 금고가 눈앞이야... 동전과 주사위를 동시에 던졌을 때 일어나는 확률을 정확히 구하렴.",
+      whisper: "\"앞면이 나오면서 짝수가 뜰 확률을 구해봐...\"",
+      problem: `동전 <span class="math-num">1</span>개와 주사위 <span class="math-num">1</span>개를 동시에 던집니다.<br><br>
+        동전은 <b>앞면</b>이 나오고, 주사위는 <b>짝수의 눈</b>이 나올 확률을 기약분수 <span class="math-num">b / a</span> (분자 b, 분모 a)로 나타내세요.<br><br>
+        이때 <b>a + b 의 값</b>이 다섯 번째 비밀번호입니다.`,
+      svg: "",
+      answer: 5,
+      hint: "동전 앞면이 나올 확률은 1/2, 주사위 짝수(2, 4, 6)가 나올 확률은 3/6 = 1/2 입니다. 동시에 일어날 확률은 (1/2) × (1/2) = 1/4 이므로 분모 a=4, 분자 b=1 입니다."
+    },
+    {
+      badge: "제2관 · ROOM 6 / 6 · 넌센스 추리 (3/3)",
+      title: "지하 제6실: 황금 금고 앞 마지막 관문",
+      teacherStory: "드디어 황금 보상 금고 앞 마지막 관문이야... 마지막까지 방심하지 말고 함정을 피해 우리 반의 보상을 되찾아라!",
+      whisper: "\"달리기 경주에서 2등을 추월하면... 넌 몇 등일까?\"",
+      problem: `황금 금고 문고리에 매달린 마지막 쪽지입니다.<br><br>
+        "어두운 복도에서 귀신들에게 쫓기며 달리기를 하고 있다.<br>
+        네가 죽을힘을 다해 뛰어서 <b>현재 2등으로 달리고 있는 사람을 추월했다면</b>,<br>
+        지금 너는 <b>몇 등</b>으로 달리고 있는 것일까?"<br><br>
+        마지막 비밀번호를 눌러 황금 보상 금고를 여세요!`,
+      svg: "",
+      answer: 2,
+      hint: "2등을 추월하면 1등이 되는 것이 아니라, 원래 2등이던 사람의 자리를 빼앗은 것이므로 몇 등이 될까요?"
+    }
+  ];
+
+  /* ================= 게임 상태 및 손전등 실시간 좌표 동기화 ================= */
+  let currentStage = 1;
+  let currentRoom = 0;
+  let stage1Digits = [];
+  let stage2Digits = [];
+  let timeLeft = 45 * 60;
+  let timerInterval = null;
+  let hintCount = 0;
+  let wrongStreak = 0;
+  let penaltyCount = 0;
+  let isLockedByPenalty = false;
+  let beamWide = false;
+
+  const numpad = document.getElementById('numpad');
+  for (let i = 0; i <= 9; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'num-btn';
+    btn.textContent = i;
+    btn.onclick = () => checkAnswer(i);
+    numpad.appendChild(btn);
+  }
+
+  function setNumpadDisabled(disabled) {
+    const btns = numpad.querySelectorAll('button');
+    btns.forEach(b => b.disabled = disabled);
+  }
+
+  function updateStrikeUI() {
+    const badge = document.getElementById('strike-badge');
+    badge.textContent = `⚠️ 오답 경고: ${wrongStreak} / 3`;
+    if (wrongStreak === 2) {
+      badge.style.background = '#8f0000';
+      badge.style.color = '#fff2b2';
+    } else {
+      badge.style.background = '#3d0808';
+      badge.style.color = '#ffcccc';
+    }
+  }
+
+  function getActiveRooms() {
+    return currentStage === 1 ? stage1Rooms : stage2Rooms;
+  }
+
+  function updateRewardProgress() {
+    const solvedTotal = stage1Digits.length + stage2Digits.length;
+    const pct = Math.round((solvedTotal / 12) * 100);
+    document.getElementById('reward-pill').textContent = `🎁 금고 해제율: ${pct}%`;
+    document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+    document.getElementById('progress-text').textContent = `${solvedTotal} / 12 관문 돌파 (${pct}%)`;
+  }
+
+  function startGame() {
+    const sid = document.getElementById('student-id').value.trim() || '2학년';
+    const sname = document.getElementById('student-name').value.trim() || '도전자';
+    window.playerInfo = `${sid} ${sname}`;
+
+    initAudio();
+    document.getElementById('intro-section').classList.add('hidden');
+    document.getElementById('hud').classList.remove('hidden');
+
+    updateRewardProgress();
+    startTimer();
+    showRoomStoryInterlude();
+  }
+
+  function showRoomStoryInterlude() {
+    stopProblemTensionEffects();
+    wrongStreak = 0;
+    updateStrikeUI();
+
+    const rooms = getActiveRooms();
+    const r = rooms[currentRoom];
+
+    document.getElementById('play-section').classList.add('hidden');
+    document.getElementById('gate-section').classList.add('hidden');
+    document.getElementById('flashlight-layer').classList.add('hidden');
+    document.getElementById('flashlight-ring').classList.add('hidden');
+
+    const interlude = document.getElementById('story-interlude');
+    document.getElementById('interlude-badge').textContent = `🕯️ 제${currentStage}관 · ${currentRoom + 1}번 방 입장`;
+    document.getElementById('interlude-title').textContent = r.title;
+    interlude.classList.remove('hidden');
+
+    playDoorCreak();
+    setTimeout(() => {
+      speakHorrorVoice(r.teacherStory);
+    }, 450);
+  }
+
+  function replayCurrentStory() {
+    const r = getActiveRooms()[currentRoom];
+    speakHorrorVoice(r.teacherStory);
+  }
+
+  function enterProblemView() {
+    stopTeacherVoice();
+
+    document.getElementById('story-interlude').classList.add('hidden');
+    document.getElementById('play-section').classList.remove('hidden');
+    document.getElementById('flashlight-layer').classList.remove('hidden');
+    document.getElementById('flashlight-ring').classList.remove('hidden');
+
+    renderRoom();
+    startProblemTensionEffects();
+  }
+
+  function renderRoom() {
+    const r = getActiveRooms()[currentRoom];
+    document.getElementById('room-badge').textContent = r.badge;
+    document.getElementById('room-title').textContent = r.title;
+    document.getElementById('wall-whisper').textContent = r.whisper;
+    document.getElementById('problem-content').innerHTML = r.problem;
+
+    const svgBox = document.getElementById('svg-clue');
+    if (r.svg) {
+      svgBox.innerHTML = r.svg;
+      svgBox.classList.remove('hidden');
+    } else {
+      svgBox.classList.add('hidden');
+    }
+
+    document.getElementById('hint-text').style.display = 'none';
+    document.getElementById('hint-text').textContent = r.hint;
+    document.getElementById('status-msg').textContent = '';
+  }
+
+  function checkAnswer(num) {
+    if (isLockedByPenalty) return;
+
+    const rooms = getActiveRooms();
+    const r = rooms[currentRoom];
+    const msg = document.getElementById('status-msg');
+
+    if (num === r.answer) {
+      playWomanCrying();
+      wrongStreak = 0;
+      updateStrikeUI();
+
+      if (currentStage === 1) {
+        stage1Digits.push(num);
+      } else {
+        stage2Digits.push(num);
+      }
+
+      updateRewardProgress();
+
+      const slot = document.getElementById(`slot-${currentRoom}`);
+      slot.textContent = num;
+      slot.classList.add('unlocked');
+
+      currentRoom++;
+      if (currentRoom < rooms.length) {
+        setTimeout(() => {
+          showRoomStoryInterlude();
+        }, 850);
+      } else if (currentStage === 1) {
+        stopProblemTensionEffects();
+        setTimeout(() => {
+          showStage2Gate();
+        }, 850);
+      } else {
+        stopProblemTensionEffects();
+        setTimeout(() => {
+          speakHorrorVoice("제1관과 제2관의 모든 암호를 풀었구나... 황금 보상 금고가 열렸다...");
+        }, 800);
+        finishGame(true);
+      }
+    } else {
+      wrongStreak++;
+      updateStrikeUI();
+
+      const monster = horrorMonsters[monsterIndex % horrorMonsters.length];
+      monsterIndex++;
+      triggerGhostScare(window.innerWidth / 2, window.innerHeight / 2, monster);
+
+      if (wrongStreak >= 3) {
+        triggerThreeStrikePenalty();
+      } else {
+        const remain = 3 - wrongStreak;
+        msg.textContent = `❌ [${num}] 오답! [${monster.name}] 출현! (앞으로 ${remain}번 더 틀리면 시간 3분 차감 + 10초 봉인!)`;
+      }
+    }
+  }
+
+  function triggerThreeStrikePenalty() {
+    isLockedByPenalty = true;
+    penaltyCount++;
+    wrongStreak = 0;
+    updateStrikeUI();
+    setNumpadDisabled(true);
+
+    timeLeft = Math.max(10, timeLeft - 180);
+    const timerEl = document.getElementById('timer');
+    timerEl.classList.add('timer-penalty-flash');
+    setTimeout(() => timerEl.classList.remove('timer-penalty-flash'), 1500);
+
+    const overlay = document.getElementById('penalty-overlay');
+    const cdEl = document.getElementById('penalty-countdown');
+    let lockSec = 10;
+    cdEl.textContent = `${lockSec}초 남음`;
+    overlay.classList.remove('hidden');
+
+    const lockInterval = setInterval(() => {
+      lockSec--;
+      if (lockSec > 0) {
+        cdEl.textContent = `${lockSec}초 남음`;
+      } else {
+        clearInterval(lockInterval);
+        overlay.classList.add('hidden');
+        isLockedByPenalty = false;
+        setNumpadDisabled(false);
+        document.getElementById('status-msg').textContent = "⚠️ 봉인이 풀렸습니다. 이번엔 정확히 계산해서 누르세요!";
+      }
+    }, 1000);
+  }
+
+  function showStage2Gate() {
+    document.getElementById('play-section').classList.add('hidden');
+    document.getElementById('flashlight-layer').classList.add('hidden');
+    document.getElementById('flashlight-ring').classList.add('hidden');
+    document.getElementById('gate-section').classList.remove('hidden');
+    document.getElementById('stage1-hint-code').textContent = stage1Digits.join(' - ');
+
+    for (let i = 0; i < 6; i++) {
+      const inp = document.getElementById(`g-${i}`);
+      inp.value = '';
+      inp.oninput = () => {
+        if (inp.value.length === 1 && i < 5) {
+          document.getElementById(`g-${i + 1}`).focus();
+        }
+      };
+    }
+    document.getElementById('g-0').focus();
+    speakHorrorVoice("제1관을 통과했구나... 방금 모은 여섯 자리 번호를 입력해 보상 금고가 있는 지하 제2관의 문을 열어라...");
+  }
+
+  function unlockStage2Gate() {
+    let entered = '';
+    for (let i = 0; i < 6; i++) {
+      entered += document.getElementById(`g-${i}`).value.trim();
+    }
+    const expected = stage1Digits.join('');
+    const gateMsg = document.getElementById('gate-msg');
+
+    if (entered === expected) {
+      stopTeacherVoice();
+      currentStage = 2;
+      currentRoom = 0;
+
+      document.getElementById('stage-pill').textContent = "제2관 · 지하 실험실";
+      for (let i = 0; i < 6; i++) {
+        const slot = document.getElementById(`slot-${i}`);
+        slot.textContent = '?';
+        slot.classList.remove('unlocked');
+      }
+
+      showRoomStoryInterlude();
+    } else {
+      const monster = horrorMonsters[monsterIndex % horrorMonsters.length];
+      monsterIndex++;
+      gateMsg.textContent = `❌ 비밀번호가 일치하지 않습니다! [${monster.name}]이(가) 철문 너머에서 튀어나옵니다!`;
+      triggerGhostScare(window.innerWidth / 2, window.innerHeight / 2, monster);
+    }
+  }
+
+  function revealHint() {
+    const hintBox = document.getElementById('hint-text');
+    if (hintBox.style.display !== 'block') {
+      hintBox.style.display = 'block';
+      hintCount++;
+      playDoorCreak();
+    }
+  }
+
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+      const s = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('timer').textContent = `${m}:${s}`;
+      if (timeLeft <= 0) {
+        finishGame(false);
+      }
+    }, 1000);
+  }
+
+  function finishGame(success) {
+    clearInterval(timerInterval);
+    stopProblemTensionEffects();
+    document.getElementById('story-interlude').classList.add('hidden');
+    document.getElementById('play-section').classList.add('hidden');
+    document.getElementById('gate-section').classList.add('hidden');
+    document.getElementById('flashlight-layer').classList.add('hidden');
+    document.getElementById('flashlight-ring').classList.add('hidden');
+    document.getElementById('ghost-apparition').classList.remove('show');
+    document.getElementById('blood-flash').classList.remove('show');
+    document.getElementById('end-section').classList.remove('hidden');
+
+    const usedSec = Math.max(0, 45 * 60 - timeLeft);
+    const um = Math.floor(usedSec / 60);
+    const us = usedSec % 60;
+
+    if (success) {
+      document.getElementById('end-title').textContent = "🏆 황금 금고 봉인 해제! 최종 탈출 성공!";
+      document.getElementById('cert-box').innerHTML = `
+        <div style="color:#ffd54f; font-size:1.35rem; margin-bottom:8px;"><b>[ 공식 간식·보상 교환 및 탈출 인증서 ]</b></div>
+        생존자: <b>${window.playerInfo}</b><br>
+        제1관 해독 코드: <span class="math-num">${stage1Digits.join(' - ')}</span><br>
+        제2관 해독 코드: <span class="math-num">${stage2Digits.join(' - ')}</span><br>
+        총 소요 시간: <b>${um}분 ${us}초</b> / 힌트: <b>${hintCount}회</b> / 페널티: <b>${penaltyCount}회</b><br><br>
+        <div style="background:rgba(255,213,79,0.15); border:1px solid #ffd54f; padding:10px; border-radius:6px; color:#fff8e1; font-size:1.1rem;">
+          🎁 <b>보상 안내:</b> 이 화면을 선생님께 보여주시면<br>약속된 <b>달콤한 간식(또는 보너스 보상)</b>으로 교환해 드립니다!
+        </div>
+      `;
+    } else {
+      speakHorrorVoice("시간이 끝났다... 보상 금고도, 너도 영원히 이 어둠 속에 갇히는 거야...");
+      document.getElementById('end-title').textContent = "시간 초과... 금고가 영원히 잠겼습니다";
+      document.getElementById('end-desc').textContent = "45분이 지나 모든 교실의 봉인이 완료되었습니다.";
+      document.getElementById('cert-box').innerHTML = `도전자: <b>${window.playerInfo}</b><br>달성률: ${stage1Digits.length + stage2Digits.length} / 12 관문 통과`;
+    }
+  }
+
+  /* ================= 1. 마우스/터치 좌표를 1프레임 오차 없이 추적하는 손전등 로직 ================= */
+  const flashLayer = document.getElementById('flashlight-layer');
+  const flashRing = document.getElementById('flashlight-ring');
+  const ghostEl = document.getElementById('ghost-apparition');
+  const ghostSvgHolder = document.getElementById('ghost-svg-holder');
+  const ghostLabel = document.getElementById('ghost-label');
+  const bloodFlashEl = document.getElementById('blood-flash');
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let rafScheduled = false;
+
+  function applyFlashlightPosition() {
+    rafScheduled = false;
+    document.documentElement.style.setProperty('--fx', `${targetX}px`);
+    document.documentElement.style.setProperty('--fy', `${targetY}px`);
+  }
+
+  function onPointerMove(x, y) {
+    targetX = x;
+    targetY = y;
+    if (!rafScheduled) {
+      rafScheduled = true;
+      requestAnimationFrame(applyFlashlightPosition);
+    }
+  }
+
+  window.addEventListener('pointermove', (e) => onPointerMove(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('mousemove', (e) => onPointerMove(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) {
+      onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches.length > 0) {
+      onPointerMove(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
+  /* ★ 3. 귀신 등장과 비명 사운드를 동일 프레임에 100% 동기화 실행 ★ */
+  function triggerGhostScare(x, y, monsterObj) {
+    const targetMonster = monsterObj || horrorMonsters[0];
+    ghostSvgHolder.innerHTML = targetMonster.svg;
+    ghostLabel.textContent = targetMonster.name;
+
+    ghostEl.style.left = `${x}px`;
+    ghostEl.style.top = `${y}px`;
+
+    requestAnimationFrame(() => {
+      // 시각 애니메이션과 비명 사운드를 정확히 같은 순간에 시작
+      playMegaJumpScareSync();
+
+      ghostEl.classList.remove('show');
+      void ghostEl.offsetWidth;
+      ghostEl.classList.add('show');
+
+      bloodFlashEl.classList.remove('show');
+      void bloodFlashEl.offsetWidth;
+      bloodFlashEl.classList.add('show');
+
+      document.body.classList.add('shake-screen');
+    });
+
+    setTimeout(() => {
+      ghostEl.classList.remove('show');
+      bloodFlashEl.classList.remove('show');
+      document.body.classList.remove('shake-screen');
+    }, 1700);
+  }
+
+  function toggleBeam() {
+    beamWide = !beamWide;
+    flashLayer.classList.toggle('wide', beamWide);
+    flashRing.classList.toggle('wide', beamWide);
+  }
+
+  function openTeacherMenu() {
+    const pin = prompt("교사용 비밀번호(PIN)를 입력하세요:");
+    if (pin === "2026") {
+      alert(
+        "[교사용 전 구역 정답 안내]\n\n" +
+        "▶ 제1관 (구관 봉인실): 6 - 8 - 4 - 5 - 2 - 5\n" +
+        "  (1)연립방정식: 6 / (2)넌센스(8): 8 / (3)일차함수: 4\n" +
+        "  (4)피타고라스·닮음: 5 / (5)넌센스(시계): 2 / (6)확률: 5\n\n" +
+        "▶ 제2관 (지하 비밀 실험실): 7 - 4 - 9 - 7 - 5 - 2\n" +
+        "  (1)일차부등식: 7 / (2)넌센스(밭 전): 4 / (3)이등변삼각형: 9\n" +
+        "  (4)넌센스(촛불): 7 / (5)동전·주사위 확률: 5 / (6)넌센스(달리기): 2"
+      );
+    } else if (pin !== null) {
+      alert("비밀번호가 일치하지 않습니다.");
+    }
+  }
+</script>
+</body>
+</html>
