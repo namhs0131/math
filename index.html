@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>봉인된 폐교실: 황금 간식 금고를 되찾아라!</title>
+<title>봉인된 구관: 빼앗긴 간식 금고를 열어라!</title>
 <style>
   :root {
     --bg-dark: #030204;
@@ -397,7 +397,7 @@
   .rank-table th { color: #ffd54f; background: #261418; }
   .rank-1 { color: #ffd54f; font-weight: 900; background: rgba(255, 213, 79, 0.12); }
 
-  /* 방 입장 귀신 음성 화면 */
+  /* 방 입장 이야기 화면 (배경테마 태그 삭제) */
   .story-interlude {
     position: relative;
     z-index: 140;
@@ -417,22 +417,12 @@
     padding: 6px 16px;
     border-radius: 20px;
     font-size: 1.05rem;
-    margin-bottom: 14px;
-  }
-  .bgm-theme-pill {
-    display: inline-block;
-    background: #2b1808;
-    color: #ffd54f;
-    border: 1px solid #b37400;
-    padding: 4px 12px;
-    border-radius: 14px;
-    font-size: 0.92rem;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
   .story-interlude-title {
     font-size: 1.95rem;
     color: #ff5252;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
   }
   .voice-wave-box {
     background: #1c1215;
@@ -889,17 +879,17 @@
 </header>
 
 <main class="container">
-  <!-- 1. 인트로 화면 -->
+  <!-- 1. 인트로 화면 (제목을 '간식 금고'로 변경, 사전 간식·사다리 예고 제거) -->
   <section id="intro-section" class="intro-card">
-    <h1 class="horror-title">봉인된 구관: 빼앗긴 보물 금고를 열어라!</h1>
-    <p style="color:#ff8080; font-size:1.15rem; margin-bottom:10px;">"귀신의 이야기를 끝까지 들어야 다음 문이 열린다!"</p>
+    <h1 class="horror-title">봉인된 구관: 빼앗긴 간식 금고를 열어라!</h1>
+    <p style="color:#ff8080; font-size:1.15rem; margin-bottom:10px;">"어둠 속 방의 이야기를 끝까지 듣고 봉인된 간식 금고를 되찾아라!"</p>
 
     <div class="mission-banner">
-      <div>🎯 <b>탈환 미션 & 단계별 사다리 보상 규칙</b></div>
-      <div>1. 각 방마다 다른 공포 효과음(오르간, 귀신 웃음·울음, 오르골 등)과 함께 <b>귀신의 사연 음성이 끝까지 재생된 뒤 문제 화면이 열립니다.</b></div>
-      <div>2. <b>1단계(제1관 6문제) 모두 완료 시:</b> <b>[4인용 미니 사탕 사다리타기]</b> 기회 1회!</div>
-      <div>3. <b>2단계(제2관 6문제) 모두 완료 시:</b> <b>[4인용 길쭉이 사다리타기]</b> 기회 1회 및 최종 획득 선물 인증서 발급!</div>
-      <div>4. <b>입장 조건:</b> 학번 <span class="math-num">20101</span> ~ <span class="math-num">21035</span>, 이름 <b>2글자 이상</b> 입력 (재도전은 1회 제한·문제 순서 무작위 변경).</div>
+      <div>🎯 <b>탈환 미션 & 도전 규칙</b></div>
+      <div>1. 제1관과 제2관의 총 12개 방 암호를 모두 해독하고 <b>빼앗긴 간식 금고</b>를 가장 빠르게 여는 학생이 <b>오늘의 1등</b>이 됩니다!</div>
+      <div>2. 각 방에 입장하면 <b>방의 사연 음성이 끝까지 재생된 뒤 자동으로 문제 화면이 열립니다.</b></div>
+      <div>3. <b>입장 조건:</b> 학번 <span class="math-num">20101</span> ~ <span class="math-num">21035</span>, 이름 <b>2글자 이상</b> 정확히 입력해야 입장됩니다.</div>
+      <div>4. <b>도전 제한:</b> 최초 도전 외 <b>딱 1번만 재도전 가능</b>하며, 재도전 시 <b>문제 출제 순서가 무작위로 바뀝니다!</b></div>
     </div>
 
     <div class="input-group">
@@ -908,7 +898,7 @@
     </div>
     <div class="validation-msg" id="validation-msg"></div>
 
-    <button class="btn-start" onclick="startGame(false)">보물 금고 탈환 시작하기</button>
+    <button class="btn-start" onclick="startGame(false)">간식 금고 탈환 시작하기</button>
 
     <!-- 오늘의 탈출 명예의 전당 -->
     <div class="ranking-box" id="intro-ranking-box">
@@ -922,28 +912,27 @@
     </div>
   </section>
 
-  <!-- 2. 방 입장 귀신 음성 화면 (건너뛰기 없음, 다시 듣기만 제공, 완료 시 자동 이동) -->
+  <!-- 2. 방 입장 이야기 음성 화면 (배경테마 태그 삭제, 다시 듣기만 제공, 완료 시 자동 이동) -->
   <section id="story-interlude" class="story-interlude hidden">
-    <div class="teacher-badge" id="interlude-badge">🕯️ 제1관 · 1번 방 입장</div><br>
-    <div class="bgm-theme-pill" id="interlude-bgm-pill">🎹 배경 테마: 저음 파이프 오르간</div>
+    <div class="teacher-badge" id="interlude-badge">🕯️ 제1관 · 1번 방 입장</div>
     <h2 class="story-interlude-title horror-title" id="interlude-title">1번 방: 피 묻은 매점 영수증</h2>
     <div class="voice-wave-box">
       <div class="speaking-indicator" id="speaking-indicator">
-        👻 어둠 속에서 원혼의 목소리가 들려옵니다...<br>
-        <span style="font-size:1rem; color:#ff9999;">(이야기가 끝날 때까지 기다리면 자동으로 문제가 나타납니다)</span>
+        🕯️ 어둠 속에서 방의 이야기가 들려옵니다...<br>
+        <span style="font-size:1rem; color:#ff9999;">(이야기가 끝날 때까지 기다리면 자동으로 문제가 열립니다)</span>
       </div>
     </div>
     <div class="interlude-actions">
-      <button class="btn-replay-voice" onclick="replayCurrentStory()">🔊 귀신 이야기 다시 듣기</button>
+      <button class="btn-replay-voice" onclick="replayCurrentStory()">🔊 이야기 다시 듣기</button>
     </div>
   </section>
 
   <!-- 4. 1단계 완료 후 & 2단계 완료 후 4인용 간식 사다리타기 화면 -->
   <section id="ladder-section" class="ladder-screen hidden">
-    <div class="teacher-badge" id="ladder-badge">🍬 1단계(제1관) 완료 보상 · 4인용 간식 사다리타기 (기회 1회)</div>
+    <div class="teacher-badge" id="ladder-badge">🍬 1단계(제1관) 모두 완료 보상 · 4인용 사다리타기 (기회 1회)</div>
     <h2 class="horror-title" id="ladder-title" style="font-size:1.95rem; color:#ffd54f; margin-bottom:8px;">제1관 돌파 기념 사다리타기</h2>
     <p id="ladder-desc" style="font-size:1.1rem; color:#fff8e1; line-height:1.7;">
-      1단계 6개 방을 모두 통과한 대가로 <b>4명이 탈 수 있는 사다리타기</b>가 열렸습니다!<br>
+      1단계 6개 방을 모두 통과했습니다! <b>4명이 탈 수 있는 사다리타기</b>에서<br>
       위쪽 <b>1번 ~ 4번 입구 중 딱 한 곳만</b> 선택하세요. (기회는 오직 <b>1회</b>뿐입니다!)
     </p>
 
@@ -991,7 +980,7 @@
 
     <aside class="memo-panel">
       <div class="progress-card">
-        <div style="color:#ffd54f; font-size:1rem;">🏆 황금 간식 금고 해제 현황</div>
+        <div style="color:#ffd54f; font-size:1rem;">🏆 간식 금고 해제 현황</div>
         <div class="progress-bar-bg">
           <div class="progress-bar-fill" id="progress-bar-fill"></div>
         </div>
@@ -1010,7 +999,7 @@
     <h2 class="horror-title" style="font-size:2rem; margin-bottom:12px;">지하 비밀 실험실의 철문</h2>
     <p style="font-size:1.15rem; line-height:1.8; max-width:640px; margin:0 auto; color:#ffffff;">
       제1관의 6개 방에서 해독한 <b>6자리 방탈출 번호</b>를 순서대로 입력해야<br>
-      보상 금고가 숨겨진 <b>[제2관: 지하 비밀 실험실]</b>의 철문이 열립니다!
+      간식 금고가 숨겨진 <b>[제2관: 지하 비밀 실험실]</b>의 철문이 열립니다!
     </p>
     <div class="gate-input-row">
       <input type="tel" class="gate-digit" id="g-0" maxlength="1" inputmode="numeric" />
@@ -1027,10 +1016,9 @@
 
   <!-- 5. 최종 획득 선물 결과 페이지 & 실시간 랭킹 & 공유 링크 화면 -->
   <section id="end-section" class="end-screen hidden">
-    <h1 class="horror-title" id="end-title" style="font-size:2.1rem; color:#ffd54f;">🏆 황금 금고 봉인 해제! 최종 탈출 성공!</h1>
+    <h1 class="horror-title" id="end-title" style="font-size:2.1rem; color:#ffd54f;">🏆 간식 금고 봉인 해제! 최종 탈출 성공!</h1>
     <p id="end-desc" style="font-size:1.15rem; margin-top:8px; color:#ffffff;">12개의 저주를 모두 풀고 사다리타기 선물까지 모두 획득했습니다!</p>
 
-    <!-- 사다리타기로 획득한 최종 선물 결과 전광판 -->
     <div class="gift-showcase" id="gift-showcase">
       <div style="font-size:1.3rem; color:#ffd54f;">🎁 <b>사다리타기로 획득한 나의 최종 선물 결과</b> 🎁</div>
       <div class="gift-grid" id="gift-grid"></div>
@@ -1055,7 +1043,7 @@
 <button class="teacher-btn" onclick="openTeacherMenu()">🔒 교사용 정답</button>
 
 <script>
-  /* ================= 1. 방별 다채로운 공포 오디오 엔진 (목소리 선명도 최우선 믹싱) ================= */
+  /* ================= 2 & 3. 자연스러운 한국어 목소리 + 스산한 오르골 & 단조 피아노 배경음 ================= */
   let audioCtx = null;
   let masterGain = null;
   let bgmGainNode = null;
@@ -1064,24 +1052,19 @@
   let soundEnabled = true;
 
   let currentThemeTimer = null;
-  let clockTimer = null;
   let whisperTimer = null;
   let suddenJumpTimer = null;
   let storyFallbackTimer = null;
-  let clockTickToggle = false;
   let themeStep = 0;
   let whisperIdx = 0;
   let speechQueueCancelled = false;
-  let currentRoomThemeIndex = 0;
 
-  // 방마다 달라지는 6가지 공포 배경 테마
-  const roomSoundThemes = [
-    { id: 'organ',   label: '🎹 배경 테마: 저음 파이프 오르간 선율' },
-    { id: 'laugh',   label: '😈 배경 테마: 어둠 속 "으흐흐" 귀신 웃음소리' },
-    { id: 'cry',     label: '😭 배경 테마: 복도 끝 여자 귀신 흐느낌' },
-    { id: 'musicbox',label: '🎠 배경 테마: 낡고 기괴한 오르골 소리' },
-    { id: 'clock',   label: '🕰️ 배경 테마: 째깍거리는 고장 난 벽시계' },
-    { id: 'thunder', label: '⛈️ 배경 테마: 낮게 울리는 심연의 천둥·종소리' }
+  // 귀신 소리는 완전히 빼고 오르골 선율 & 으스스한 단조 피아노 선율로 구성
+  const bgmMelodies = [
+    'musicbox_waltz',   // 1. 느리고 낡은 태엽 오르골 선율
+    'creepy_piano',     // 2. 폐교 음악실의 으스스한 단조 피아노
+    'musicbox_lullaby', // 3. 음정이 살짝 엇나간 기괴한 자장가 오르골
+    'dark_piano_bass'   // 4. 낮고 무겁게 울리는 심연의 피아노 건반
   ];
 
   const creepyWhispers = [
@@ -1111,24 +1094,24 @@
     if (masterGain) return;
 
     const compressor = audioCtx.createDynamicsCompressor();
-    compressor.threshold.setValueAtTime(-10, audioCtx.currentTime);
+    compressor.threshold.setValueAtTime(-12, audioCtx.currentTime);
     compressor.knee.setValueAtTime(12, audioCtx.currentTime);
-    compressor.ratio.setValueAtTime(8, audioCtx.currentTime);
-    compressor.attack.setValueAtTime(0.003, audioCtx.currentTime);
-    compressor.release.setValueAtTime(0.2, audioCtx.currentTime);
+    compressor.ratio.setValueAtTime(6, audioCtx.currentTime);
+    compressor.attack.setValueAtTime(0.005, audioCtx.currentTime);
+    compressor.release.setValueAtTime(0.25, audioCtx.currentTime);
 
     masterGain = audioCtx.createGain();
-    masterGain.gain.setValueAtTime(1.1, audioCtx.currentTime);
+    masterGain.gain.setValueAtTime(1.05, audioCtx.currentTime);
 
-    // ★ 배경음은 목소리를 절대 방해하지 않도록 적정 볼륨(0.38)으로 설정 ★
+    // 배경음(오르골/피아노)은 목소리를 방해하지 않도록 은은하게 유지
     bgmGainNode = audioCtx.createGain();
-    bgmGainNode.gain.setValueAtTime(0.38, audioCtx.currentTime);
+    bgmGainNode.gain.setValueAtTime(0.32, audioCtx.currentTime);
 
     sfxGainNode = audioCtx.createGain();
-    sfxGainNode.gain.setValueAtTime(0.95, audioCtx.currentTime);
+    sfxGainNode.gain.setValueAtTime(0.85, audioCtx.currentTime);
 
     screamGainNode = audioCtx.createGain();
-    screamGainNode.gain.setValueAtTime(1.85, audioCtx.currentTime);
+    screamGainNode.gain.setValueAtTime(1.75, audioCtx.currentTime);
 
     bgmGainNode.connect(compressor);
     sfxGainNode.connect(compressor);
@@ -1144,155 +1127,104 @@
     }
   }
 
-  /* 방마다 달라지는 6가지 공포 배경 테마 재생기 */
+  /* 3. 오르골 소리 & 으스스한 피아노 선율 생성기 */
   function startRoomThemeBGM(themeIdx) {
     initAudio();
     stopRoomThemeBGM();
-    currentRoomThemeIndex = themeIdx % roomSoundThemes.length;
-    const theme = roomSoundThemes[currentRoomThemeIndex];
+    const mode = bgmMelodies[themeIdx % bgmMelodies.length];
     themeStep = 0;
 
-    function playThemePulse() {
+    // 낡은 오르골 금속 핀 튕김 소리 합성
+    function playMusicBoxNote(freq, duration = 1.6, detune = 0) {
       if (!soundEnabled || !audioCtx) return;
       const t = audioCtx.currentTime;
 
-      if (theme.id === 'organ') {
-        // 1. 저음 파이프 오르간 화음
-        const chords = [
-          [73.42, 146.83, 174.61, 220.00],
-          [69.30, 138.59, 164.81, 207.65],
-          [65.41, 130.81, 155.56, 196.00]
-        ];
-        const ch = chords[themeStep % chords.length];
-        ch.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const lp = audioCtx.createBiquadFilter();
-          const g = audioCtx.createGain();
-          osc.type = idx === 0 ? 'sawtooth' : 'triangle';
-          osc.frequency.setValueAtTime(f, t);
-          lp.type = 'lowpass';
-          lp.frequency.setValueAtTime(420, t);
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(idx === 0 ? 0.28 : 0.14, t + 0.25);
-          g.gain.exponentialRampToValueAtTime(0.001, t + 2.6);
-          osc.connect(lp); lp.connect(g); g.connect(bgmGainNode);
-          osc.start(t); osc.stop(t + 2.65);
-        });
-      } else if (theme.id === 'laugh') {
-        // 2. "으흐흐흐..." 기괴하게 떨어지는 귀신 웃음소리 파형
-        const syllables = [0.0, 0.24, 0.48, 0.74, 1.02];
-        syllables.forEach((off, i) => {
-          const osc = audioCtx.createOscillator();
-          const vib = audioCtx.createOscillator();
-          const vibG = audioCtx.createGain();
-          const bp = audioCtx.createBiquadFilter();
-          const g = audioCtx.createGain();
-
-          const baseF = 340 - i * 26;
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(baseF, t + off);
-          osc.frequency.exponentialRampToValueAtTime(baseF * 0.72, t + off + 0.19);
-
-          vib.frequency.setValueAtTime(14, t + off);
-          vibG.gain.setValueAtTime(16, t + off);
-          vib.connect(vibG); vibG.connect(osc.frequency);
-
-          bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(750, t + off);
-          bp.Q.setValueAtTime(3.2, t + off);
-
-          g.gain.setValueAtTime(0.001, t + off);
-          g.gain.linearRampToValueAtTime(0.28, t + off + 0.04);
-          g.gain.exponentialRampToValueAtTime(0.001, t + off + 0.20);
-
-          osc.connect(bp); bp.connect(g); g.connect(bgmGainNode);
-          osc.start(t + off); vib.start(t + off);
-          osc.stop(t + off + 0.21); vib.stop(t + off + 0.21);
-        });
-      } else if (theme.id === 'cry') {
-        // 3. 서글프게 흐느끼는 귀신 울음소리
-        const sobs = [
-          { off: 0.0, dur: 0.55, f1: 640, f2: 410 },
-          { off: 0.65, dur: 0.65, f1: 580, f2: 350 }
-        ];
-        sobs.forEach((s) => {
-          const osc = audioCtx.createOscillator();
-          const vib = audioCtx.createOscillator();
-          const vibG = audioCtx.createGain();
-          const bp = audioCtx.createBiquadFilter();
-          const g = audioCtx.createGain();
-
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(s.f1, t + s.off);
-          osc.frequency.exponentialRampToValueAtTime(s.f2, t + s.off + s.dur);
-
-          vib.frequency.setValueAtTime(6.2, t + s.off);
-          vibG.gain.setValueAtTime(18, t + s.off);
-          vib.connect(vibG); vibG.connect(osc.frequency);
-
-          bp.type = 'bandpass';
-          bp.frequency.setValueAtTime(820, t + s.off);
-          bp.Q.setValueAtTime(3.0, t + s.off);
-
-          g.gain.setValueAtTime(0.001, t + s.off);
-          g.gain.linearRampToValueAtTime(0.32, t + s.off + 0.1);
-          g.gain.exponentialRampToValueAtTime(0.001, t + s.off + s.dur);
-
-          osc.connect(bp); bp.connect(g); g.connect(bgmGainNode);
-          osc.start(t + s.off); vib.start(t + s.off);
-          osc.stop(t + s.off + s.dur + 0.02); vib.stop(t + s.off + s.dur + 0.02);
-        });
-      } else if (theme.id === 'musicbox') {
-        // 4. 낡고 느리게 돌아가는 오르골 (Music Box) 멜로디 (음정이 살짝 엇나간 불길한 오르골)
-        const boxNotes = [659.25, 523.25, 622.25, 493.88, 587.33, 440.00, 415.30, 329.63];
-        const f = boxNotes[themeStep % boxNotes.length];
-        [f, f * 2.008].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, t);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.985, t + 1.1);
-
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(idx === 0 ? 0.30 : 0.12, t + 0.015);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
-
-          osc.connect(g); g.connect(bgmGainNode);
-          osc.start(t); osc.stop(t + 1.2);
-        });
-      } else if (theme.id === 'clock') {
-        // 5. 고장 난 벽시계 & 저음 심장 고동
+      // 맑은 금속성 기본음 + 미세하게 어긋난 배음(으스스한 낡은 오르골 느낌)
+      [1, 2.006, 3.98].forEach((mult, i) => {
         const osc = audioCtx.createOscillator();
         const g = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(themeStep % 2 === 0 ? 1150 : 860, t);
-        osc.frequency.exponentialRampToValueAtTime(180, t + 0.05);
-        g.gain.setValueAtTime(0.35, t);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
-        osc.connect(g); g.connect(bgmGainNode);
-        osc.start(t); osc.stop(t + 0.07);
-      } else {
-        // 6. 낮게 울리는 심연의 천둥 & 폐성당 종소리
-        const bellFreqs = [110.00, 164.81, 233.08];
-        bellFreqs.forEach((f, idx) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(f, t);
-          g.gain.setValueAtTime(0.001, t);
-          g.gain.linearRampToValueAtTime(idx === 0 ? 0.32 : 0.14, t + 0.08);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
-          osc.connect(g); g.connect(bgmGainNode);
-          osc.start(t); osc.stop(t + 2.85);
-        });
-      }
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq * mult + detune, t);
+        // 태엽이 풀리듯 끝음이 살짝 처짐
+        osc.frequency.exponentialRampToValueAtTime((freq * mult + detune) * 0.992, t + duration);
 
-      themeStep++;
+        const peak = i === 0 ? 0.30 : (i === 1 ? 0.11 : 0.04);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(peak, t + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + (duration / (i + 1)));
+
+        osc.connect(g);
+        g.connect(bgmGainNode);
+        osc.start(t);
+        osc.stop(t + duration + 0.05);
+      });
     }
 
-    const intervalMs = theme.id === 'musicbox' ? 950 : (theme.id === 'clock' ? 1000 : 2800);
-    playThemePulse();
-    currentThemeTimer = setInterval(playThemePulse, intervalMs);
+    // 으스스한 단조 피아노 건반 소리 합성
+    function playCreepyPianoNote(freq, duration = 2.4) {
+      if (!soundEnabled || !audioCtx) return;
+      const t = audioCtx.currentTime;
+
+      [1, 2, 3].forEach((harmonic, i) => {
+        const osc = audioCtx.createOscillator();
+        const lp = audioCtx.createBiquadFilter();
+        const g = audioCtx.createGain();
+
+        osc.type = i === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(freq * harmonic, t);
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(1200 - i * 300, t);
+
+        const peak = i === 0 ? 0.34 : (i === 1 ? 0.14 : 0.06);
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.linearRampToValueAtTime(peak, t + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+
+        osc.connect(lp);
+        lp.connect(g);
+        g.connect(bgmGainNode);
+        osc.start(t);
+        osc.stop(t + duration + 0.05);
+      });
+    }
+
+    const sequences = {
+      // 1. 스산한 태엽 오르골 왈츠 (D단조)
+      musicbox_waltz: {
+        notes: [587.33, 440.00, 349.23, 440.00, 554.37, 440.00, 329.63, 293.66],
+        interval: 920,
+        play: (f) => playMusicBoxNote(f, 1.7, -2)
+      },
+      // 2. 폐교 음악실 으스스한 피아노 선율 (불협화음 반음 진행)
+      creepy_piano: {
+        notes: [293.66, 311.13, 293.66, 220.00, 233.08, 174.61, 164.81, 146.83],
+        interval: 1350,
+        play: (f) => playCreepyPianoNote(f, 2.5)
+      },
+      // 3. 음정이 엇나간 기괴한 자장가 오르골
+      musicbox_lullaby: {
+        notes: [659.25, 523.25, 622.25, 493.88, 587.33, 440.00, 415.30, 329.63],
+        interval: 880,
+        play: (f) => playMusicBoxNote(f, 1.6, 3)
+      },
+      // 4. 낮고 무겁게 울리는 심연의 피아노 건반
+      dark_piano_bass: {
+        notes: [146.83, 220.00, 233.08, 138.59, 146.83, 110.00, 116.54, 73.42],
+        interval: 1500,
+        play: (f) => playCreepyPianoNote(f, 2.8)
+      }
+    };
+
+    const currentSeq = sequences[mode];
+    const tick = () => {
+      const f = currentSeq.notes[themeStep % currentSeq.notes.length];
+      currentSeq.play(f);
+      themeStep++;
+    };
+
+    tick();
+    currentThemeTimer = setInterval(tick, currentSeq.interval);
   }
 
   function stopTeacherVoice() {
@@ -1301,13 +1233,32 @@
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
-    // 이야기가 끝나면 배경 테마음을 정상 은은한 수준(0.38)으로 복귀
     if (bgmGainNode && audioCtx && soundEnabled) {
-      bgmGainNode.gain.setValueAtTime(0.38, audioCtx.currentTime);
+      bgmGainNode.gain.setValueAtTime(0.32, audioCtx.currentTime);
     }
   }
 
-  /* ★ 귀신 이야기 재생 시 배경음을 아주 작게 낮춰(0.12) 목소리가 완벽히 또렷하게 들리도록 처리 ★ */
+  /* 2. 자연스러운 한국어 화자 선택 (구식 로봇음 방지, 자연 억양 유지) */
+  function getBestNaturalKoreanVoice() {
+    const voices = window.speechSynthesis.getVoices().length > 0
+      ? window.speechSynthesis.getVoices()
+      : cachedVoices;
+    const koVoices = voices.filter(v => v.lang.includes('ko'));
+    if (koVoices.length === 0) return null;
+
+    // 1순위: 최신 신경망(Natural / Online / Google / SunHi / Hyunsu 등) 자연스러운 음성
+    const natural = koVoices.find(v =>
+      v.name.includes('Natural') ||
+      v.name.includes('Online') ||
+      v.name.includes('SunHi') ||
+      v.name.includes('Google')
+    );
+    if (natural) return natural;
+
+    // 2순위: 기본 한국어 여성/표준 음성
+    return koVoices.find(v => v.name.includes('Heami') || v.name.includes('Female')) || koVoices[0];
+  }
+
   function speakGhostStoryAndAutoAdvance(text) {
     const indicator = document.getElementById('speaking-indicator');
     stopTeacherVoice();
@@ -1326,28 +1277,21 @@
 
     speechQueueCancelled = false;
     if (indicator) {
-      indicator.innerHTML = "👻 어둠 속에서 원혼의 목소리가 또렷하게 들려옵니다...<br><span style='font-size:1rem; color:#ff9999;'>(이야기가 끝날 때까지 기다리면 자동으로 문제가 열립니다)</span>";
+      indicator.innerHTML = "🕯️ 어둠 속에서 방의 이야기가 들려옵니다...<br><span style='font-size:1rem; color:#ff9999;'>(이야기가 끝날 때까지 기다리면 자동으로 문제가 열립니다)</span>";
     }
 
-    // ★ 목소리 전달력을 위해 배경음 볼륨을 최소(0.12)로 낮춤 ★
+    // 이야기가 나올 때는 오르골/피아노 배경음을 아주 은은하게(0.14) 낮춰 목소리가 맑게 들리게 함
     if (bgmGainNode && audioCtx) {
-      bgmGainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      bgmGainNode.gain.setValueAtTime(0.14, audioCtx.currentTime);
     }
 
-    const voices = window.speechSynthesis.getVoices().length > 0
-      ? window.speechSynthesis.getVoices()
-      : cachedVoices;
-    const koVoices = voices.filter(v => v.lang.includes('ko'));
-    const ghostVoice = koVoices.find(v =>
-      v.name.includes('SunHi') || v.name.includes('Google') || v.name.includes('Heami') || v.name.includes('Female') || v.name.includes('여')
-    ) || koVoices[0];
-
+    const chosenVoice = getBestNaturalKoreanVoice();
     const clauses = text
       .split(/(?<=[.?!…])\s+/)
       .map(s => s.trim())
       .filter(Boolean);
 
-    const estimatedMs = Math.max(6000, text.length * 165 + 2500);
+    const estimatedMs = Math.max(6000, text.length * 155 + 2500);
     storyFallbackTimer = setTimeout(() => {
       if (!speechQueueCancelled && !document.getElementById('story-interlude').classList.contains('hidden')) {
         enterProblemView();
@@ -1361,30 +1305,31 @@
       if (idx >= clauses.length) {
         clearTimeout(storyFallbackTimer);
         if (bgmGainNode && audioCtx && soundEnabled) {
-          bgmGainNode.gain.setValueAtTime(0.38, audioCtx.currentTime);
+          bgmGainNode.gain.setValueAtTime(0.32, audioCtx.currentTime);
         }
         if (indicator) {
-          indicator.innerHTML = "✅ 원혼의 이야기가 끝났습니다. 문이 열립니다...";
+          indicator.innerHTML = "✅ 이야기가 끝났습니다. 문이 열립니다...";
         }
         setTimeout(() => {
           if (!speechQueueCancelled && !document.getElementById('story-interlude').classList.contains('hidden')) {
             enterProblemView();
           }
-        }, 900);
+        }, 850);
         return;
       }
 
       const utter = new SpeechSynthesisUtterance(clauses[idx]);
       utter.lang = 'ko-KR';
-      if (ghostVoice) utter.voice = ghostVoice;
+      if (chosenVoice) utter.voice = chosenVoice;
 
-      utter.pitch = 0.80;
-      utter.rate = 0.88;
+      // 억지 변조를 없애고 자연스러운 사람의 호흡·억양으로 설정
+      utter.pitch = 0.96;
+      utter.rate = 0.96;
       utter.volume = 1.0;
 
       utter.onend = () => {
         idx++;
-        setTimeout(speakNextClause, 280);
+        setTimeout(speakNextClause, 260);
       };
       utter.onerror = () => {
         idx++;
@@ -1401,16 +1346,18 @@
     if (!soundEnabled || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     if (bgmGainNode && audioCtx) {
-      bgmGainNode.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      bgmGainNode.gain.setValueAtTime(0.14, audioCtx.currentTime);
     }
+    const chosenVoice = getBestNaturalKoreanVoice();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'ko-KR';
-    utter.pitch = 0.78;
-    utter.rate = 0.88;
+    if (chosenVoice) utter.voice = chosenVoice;
+    utter.pitch = 0.95;
+    utter.rate = 0.96;
     utter.volume = 1.0;
     utter.onend = () => {
       if (bgmGainNode && audioCtx && soundEnabled) {
-        bgmGainNode.gain.setValueAtTime(0.38, audioCtx.currentTime);
+        bgmGainNode.gain.setValueAtTime(0.32, audioCtx.currentTime);
       }
     };
     window.speechSynthesis.speak(utter);
@@ -1436,6 +1383,7 @@
       sub.start(t);
       sub.stop(t + 0.86);
 
+      // 불협화음 피아노 클러스터 급타격음
       [932.33, 987.77, 1396.91, 1479.98, 2093.00].forEach((f, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -1496,55 +1444,27 @@
   }
 
   function stopProblemTensionEffects() {
-    if (clockTimer) { clearInterval(clockTimer); clockTimer = null; }
     if (whisperTimer) { clearInterval(whisperTimer); whisperTimer = null; }
     if (suddenJumpTimer) { clearTimeout(suddenJumpTimer); suddenJumpTimer = null; }
   }
 
-  function playWomanCrying() {
+  /* 방 통과 시 맑은 오르골 화음 효과음 */
+  function playUnlockChime() {
     initAudio();
     if (!soundEnabled || !audioCtx) return;
     const t = audioCtx.currentTime;
-
-    const sobPhases = [
-      { start: 0.0, dur: 0.40, fStart: 680, fEnd: 450, peak: 0.45 },
-      { start: 0.44, dur: 0.48, fStart: 600, fEnd: 360, peak: 0.38 }
-    ];
-
-    sobPhases.forEach((p) => {
+    [587.33, 698.46, 880.00, 1174.66].forEach((freq, idx) => {
       const osc = audioCtx.createOscillator();
-      const vibrato = audioCtx.createOscillator();
-      const vibGain = audioCtx.createGain();
-
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(p.fStart, t + p.start);
-      osc.frequency.exponentialRampToValueAtTime(p.fEnd, t + p.start + p.dur);
-
-      vibrato.type = 'sine';
-      vibrato.frequency.setValueAtTime(6.5, t + p.start);
-      vibGain.gain.setValueAtTime(20, t + p.start);
-      vibrato.connect(vibGain);
-      vibGain.connect(osc.frequency);
-
-      const formant = audioCtx.createBiquadFilter();
-      formant.type = 'bandpass';
-      formant.frequency.setValueAtTime(840, t + p.start);
-      formant.Q.setValueAtTime(3.5, t + p.start);
-
-      const env = audioCtx.createGain();
-      env.gain.setValueAtTime(0.0001, t + p.start);
-      env.gain.linearRampToValueAtTime(p.peak, t + p.start + 0.08);
-      env.gain.exponentialRampToValueAtTime(0.0001, t + p.start + p.dur);
-
-      osc.connect(formant);
-      formant.connect(env);
-      env.connect(sfxGainNode);
-
-      osc.start(t + p.start);
-      vibrato.start(t + p.start);
-
-      osc.stop(t + p.start + p.dur + 0.03);
-      vibrato.stop(t + p.start + p.dur + 0.03);
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, t + idx * 0.08);
+      gain.gain.setValueAtTime(0.0001, t + idx * 0.08);
+      gain.gain.linearRampToValueAtTime(0.32, t + idx * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + idx * 0.08 + 0.7);
+      osc.connect(gain);
+      gain.connect(sfxGainNode);
+      osc.start(t + idx * 0.08);
+      osc.stop(t + idx * 0.08 + 0.75);
     });
   }
 
@@ -1563,7 +1483,7 @@
       lp.type = 'lowpass';
       lp.frequency.setValueAtTime(550, t);
 
-      gain.gain.setValueAtTime(0.35, t);
+      gain.gain.setValueAtTime(0.32, t);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
 
       osc.connect(lp);
@@ -1577,7 +1497,7 @@
   function toggleSound() {
     soundEnabled = !soundEnabled;
     if (masterGain) {
-      masterGain.gain.setValueAtTime(soundEnabled ? 1.1 : 0, audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(soundEnabled ? 1.05 : 0, audioCtx.currentTime);
     }
     if (!soundEnabled) {
       stopTeacherVoice();
@@ -1585,7 +1505,7 @@
     document.getElementById('sound-btn').textContent = soundEnabled ? '🔊 사운드 켜짐' : '🔇 음소거';
   }
 
-  /* ================= 2. 극공포 귀신 4종 SVG ================= */
+  /* ================= 극공포 귀신 4종 SVG ================= */
   const horrorMonsters = [
     {
       name: "찢어진 입의 구관 원혼",
@@ -1682,14 +1602,14 @@
   ];
   let monsterIndex = 0;
 
-  /* ================= 3. 총 12문제 원본 데이터 (방별 고유 배경 테마 인덱스 포함) ================= */
+  /* ================= 4. 총 12문제 원본 데이터 (간식 스포일러 멘트 제거) ================= */
   const baseStage1Rooms = [
     {
       id: "S1-1",
-      themeIdx: 0, // 파이프 오르간
+      themeIdx: 0, // 스산한 태엽 오르골 왈츠
       badge: "제1관 · 연립방정식",
       title: "피 묻은 매점 영수증",
-      ghostStory: "거기 누구니... 우리 반의 간식 보상 금고를 되찾으러 왔구나. 여기는 폐쇄된 구관 매점 창고야. 영수증에 적힌 두 물건의 가격 차이를 알아내야 첫 번째 잠금이 풀릴 거야.",
+      ghostStory: "거기 누구니. 폐쇄된 구관 매점 창고에 발을 들였구나. 바닥에 떨어진 영수증을 보고 두 물건의 가격 차이를 알아내야 첫 번째 잠금이 열릴 거야.",
       whisper: "\"손가락으로 손전등을 움직여 어둠 속 문제를 비춰봐...\"",
       problem: `구관 매점 바닥에 붉은 얼룩이 묻은 영수증이 떨어져 있습니다.<br><br>
         "어제 볼펜(<span class="math-num">x</span>원) <span class="math-num">3</span>자루와 공책(<span class="math-num">y</span>원) <span class="math-num">2</span>권을 사고 총 <span class="math-num">5,200</span>원을 냈다.<br>
@@ -1701,7 +1621,7 @@
     },
     {
       id: "S1-2",
-      themeIdx: 1, // "으흐흐" 귀신 웃음소리
+      themeIdx: 1, // 으스스한 단조 피아노
       badge: "제1관 · 논리 넌센스",
       title: "눈을 가린 숫자의 저주",
       ghostStory: "여기는 옛날 2학년 4반 교실이야. 매일 밤 홀로 남던 반장이 칠판에 숫자 하나를 손톱으로 긁어 적다가 자취를 감췄어. 거꾸로 뒤집어도 똑바로 너를 노려보는 그 숫자를 찾아내렴.",
@@ -1717,10 +1637,10 @@
     },
     {
       id: "S1-3",
-      themeIdx: 2, // 귀신 울음소리
+      themeIdx: 2, // 엇나간 자장가 오르골
       badge: "제1관 · 일차함수",
       title: "붉은 레이저의 좌표",
-      ghostStory: "여기는 구관 3층의 어두운 복도야... 벽면에 붉은 직선 하나가 지워지지 않고 남아 있지. 두 점을 지나는 직선의 시작점을 찾아내야 잠금이 열릴 거야.",
+      ghostStory: "여기는 구관 3층의 어두운 복도야. 벽면에 붉은 직선 하나가 지워지지 않고 남아 있지. 두 점을 지나는 직선의 시작점을 찾아내야 잠금이 열릴 거야.",
       whisper: "\"직선이 지나가는 길을 따라가야 금고 암호가 열려...\"",
       problem: `어두운 복도 벽면에 붉은 직선 그래프가 그려져 있습니다.<br><br>
         이 일차함수의 그래프는 두 점 <span class="math-num">(1, 6)</span>과 <span class="math-num">(3, 10)</span>을 지납니다.<br><br>
@@ -1741,10 +1661,10 @@
     },
     {
       id: "S1-4",
-      themeIdx: 3, // 기괴한 오르골 소리
+      themeIdx: 3, // 낮고 무거운 피아노
       badge: "제1관 · 피타고라스와 닮음",
       title: "깨진 거울 속 직각삼각형",
-      ghostStory: "조심해... 여기는 대형 거울이 놓인 구관 무용실이야. 낡은 오르골이 돌아가는 동안 거울 속에 세 배로 커진 삼각형의 가장 긴 변을 읽어내야만 지나갈 수 있어.",
+      ghostStory: "조심해. 여기는 대형 거울이 놓인 구관 무용실이야. 거울 속에 세 배로 커진 삼각형의 가장 긴 변을 읽어내야만 지나갈 수 있어.",
       whisper: "\"세 배로 커진 그림자가 빗변의 길이를 알고 있어...\"",
       problem: `금 간 거울 속에 크기가 다른 두 직각삼각형이 비치고 있습니다.<br><br>
         작은 직각삼각형에서 직각을 낀 두 변의 길이는 각각 <span class="math-num">3 cm</span>와 <span class="math-num">4 cm</span>입니다.<br><br>
@@ -1762,10 +1682,10 @@
     },
     {
       id: "S1-5",
-      themeIdx: 4, // 고장 난 벽시계
+      themeIdx: 0, // 태엽 오르골
       badge: "제1관 · 시간 넌센스",
       title: "멈춰버린 교실 벽시계",
-      ghostStory: "째깍, 째깍... 여기는 옛날 당직실이야. 이 방의 시계는 열두 시가 넘으면 다시 처음부터 새벽을 세기 시작하지. 벽시계가 가리키는 시각을 잘 생각해 봐.",
+      ghostStory: "여기는 옛날 당직실이야. 이 방의 시계는 열두 시가 넘으면 다시 처음부터 새벽을 세기 시작하지. 벽시계가 가리키는 시각을 잘 생각해 봐.",
       whisper: "\"여기서는 시간이 12를 넘어가면 다시 1로 돌아가...\"",
       problem: `교실 앞면의 고장 난 아날로그 벽시계 아래에 붉은 글씨가 적혀 있습니다.<br><br>
         "이 교실에서는 <span class="math-num">9</span>시에 <span class="math-num">4</span>시간을 더하면 <span class="math-num">1</span>시가 되고,<br>
@@ -1777,10 +1697,10 @@
     },
     {
       id: "S1-6",
-      themeIdx: 5, // 천둥·종소리
+      themeIdx: 1, // 단조 피아노
       badge: "제1관 · 경우의 수와 확률",
       title: "핏빛 구슬 주머니",
-      ghostStory: "이제 제1관의 마지막 방이야... 검은 주머니 속 세 가지 색깔의 구슬에서 확률을 기약분수로 계산해 내면 1단계 완료 기념 사다리타기가 열릴 거야.",
+      ghostStory: "이제 제1관의 마지막 관문이야. 검은 주머니 속 세 가지 색깔의 구슬에서 확률을 기약분수로 계산해 내야 다음 문이 열릴 거야.",
       whisper: "\"분자와 분모를 더해서 잠금을 풀어...\"",
       problem: `철문 앞 검은 주머니를 발견했습니다.<br><br>
         주머니 속에 빨간 구슬 <span class="math-num">3</span>개, 파란 구슬 <span class="math-num">4</span>개, 노란 구슬 <span class="math-num">5</span>개가 들어 있습니다.<br>
@@ -1800,10 +1720,10 @@
   const baseStage2Rooms = [
     {
       id: "S2-1",
-      themeIdx: 1, // "으흐흐" 웃음소리
+      themeIdx: 2, // 자장가 오르골
       badge: "제2관 · 일차부등식",
       title: "독약이 든 양팔저울",
-      ghostStory: "지하 실험실까지 내려왔구나... 부등식을 정확히 풀어야 이 잠금이 풀릴 거야.",
+      ghostStory: "지하 비밀 실험실까지 내려왔구나. 책상 위 부등식을 정확히 풀어야 첫 번째 자물쇠가 풀릴 거야.",
       whisper: "\"무게가 넘치면 천장이 무너져 내릴 거야...\"",
       problem: `지하 실험실 책상 위에 오래된 양팔저울과 메모가 놓여 있습니다.<br><br>
         "일차부등식 <span class="math-num">3x - 5 < x + 11</span> 을 만족시키는 <b>가장 큰 자연수 x</b>의 값이 이 방의 비밀번호다."<br><br>
@@ -1814,10 +1734,10 @@
     },
     {
       id: "S2-2",
-      themeIdx: 3, // 오르골
+      themeIdx: 3, // 낮고 무거운 피아노
       badge: "제2관 · 넌센스 추리",
       title: "한자 모양의 함정",
-      ghostStory: "어두운 촛불의 방이야... 고정관념을 깨고 글자 모양 속에 숨은 칸의 개수를 세어보렴.",
+      ghostStory: "어두운 촛불의 방이야. 고정관념을 깨고 글자 모양 속에 숨은 칸의 개수를 세어보렴.",
       whisper: "\"더하기만 하지 말고... 글자 모양을 잘 뜯어봐...\"",
       problem: `벽면에 붉은 페인트로 이상한 수수께끼가 적혀 있습니다.<br><br>
         "한자 <b>'밭 전(田)'</b> 자 안에는 작은 네모 칸이 모두 몇 개 들어 있을까?"<br><br>
@@ -1828,10 +1748,10 @@
     },
     {
       id: "S2-3",
-      themeIdx: 0, // 파이프 오르간
+      themeIdx: 0, // 태엽 오르골
       badge: "제2관 · 이등변삼각형의 성질",
       title: "기울어진 피라미드 석판",
-      ghostStory: "고대 도형의 방이야... 꼭지각의 크기를 이용해 밑각의 크기를 정확히 계산해야 석판이 열릴 거야.",
+      ghostStory: "고대 도형의 방이야. 꼭지각의 크기를 이용해 밑각의 크기를 정확히 계산해야 석판이 열릴 거야.",
       whisper: "\"두 밑각의 크기는 언제나 똑같아...\"",
       problem: `석판에 새겨진 이등변삼각형 <span class="math-num">ABC</span>에서 <span class="math-num">AB = AC</span>입니다.<br><br>
         꼭지각 <span class="math-num">∠A = 42°</span>일 때, 한 밑각 <span class="math-num">∠B</span>의 크기를 <span class="math-num">D°</span>라 하자.<br><br>
@@ -1849,10 +1769,10 @@
     },
     {
       id: "S2-4",
-      themeIdx: 2, // 귀신 울음소리
+      themeIdx: 1, // 단조 피아노
       badge: "제2관 · 넌센스 추리",
       title: "꺼져버린 촛불의 방",
-      ghostStory: "낡은 사물함들이 늘어선 복도야... 아주 단순한 말장난의 함정을 눈치채면 쉽게 열릴 거야.",
+      ghostStory: "낡은 사물함들이 늘어선 복도야. 아주 단순한 말장난의 함정을 눈치채면 쉽게 열릴 거야.",
       whisper: "\"계산기를 두드리지 말고... 불이 꺼진 초가 어떻게 되는지 생각해 봐...\"",
       problem: `철문 앞에 놓인 낡은 탁자 위에 다음과 같은 글이 적혀 있습니다.<br><br>
         "어두운 지하실에 촛불 <span class="math-num">10</span>자루가 켜져 있었다.<br>
@@ -1865,7 +1785,7 @@
     },
     {
       id: "S2-5",
-      themeIdx: 4, // 시계 소리
+      themeIdx: 2, // 자장가 오르골
       badge: "제2관 · 동전과 주사위 확률",
       title: "운명의 동전과 주사위",
       ghostStory: "동전과 주사위를 동시에 던졌을 때 일어나는 확률을 정확히 구하렴.",
@@ -1879,13 +1799,13 @@
     },
     {
       id: "S2-6",
-      themeIdx: 5, // 천둥·종소리
+      themeIdx: 3, // 낮고 무거운 피아노
       badge: "제2관 · 넌센스 추리",
-      title: "황금 금고 앞 수수께끼",
-      ghostStory: "드디어 2단계 마지막 방이야... 이 문제를 풀면 길쭉이 간식이 걸린 2단계 사다리타기가 열릴 거야!",
+      title: "금고 앞 마지막 수수께끼",
+      ghostStory: "드디어 제2관의 마지막 관문이야. 끝까지 방심하지 말고 함정을 피해 봉인을 해제해 봐.",
       whisper: "\"달리기 경주에서 2등을 추월하면... 넌 몇 등일까?\"",
-      problem: `황금 금고 문고리에 매달린 쪽지입니다.<br><br>
-        "어두운 복도에서 귀신들에게 쫓기며 달리기를 하고 있다.<br>
+      problem: `철문 문고리에 매달린 마지막 쪽지입니다.<br><br>
+        "어두운 복도에서 뒤를 쫓기며 달리기를 하고 있다.<br>
         네가 죽을힘을 다해 뛰어서 <b>현재 2등으로 달리고 있는 사람을 추월했다면</b>,<br>
         지금 너는 <b>몇 등</b>으로 달리고 있는 것일까?"<br><br>
         비밀번호를 눌러 2단계를 완료하세요!`,
@@ -1907,8 +1827,8 @@
     return copy;
   }
 
-  /* ================= 4. 1단계 완료 후 & 2단계 완료 후 4인용 간식 사다리타기 엔진 ================= */
-  let currentLadderStage = 1; // 1 = 1단계 완료 사다리, 2 = 2단계 완료 사다리
+  /* ================= 1단계 완료 후 & 2단계 완료 후 4인용 간식 사다리타기 엔진 ================= */
+  let currentLadderStage = 1;
   let ladderUsed = false;
   let wonStage1Prize = "미획득";
   let wonStage2Prize = "미획득";
@@ -1927,13 +1847,13 @@
     ladderUsed = false;
 
     if (stageNum === 1) {
-      document.getElementById('ladder-badge').textContent = "🍬 1단계(제1관) 모두 완료 보상 · 4인용 간식 사다리타기 (기회 1회)";
+      document.getElementById('ladder-badge').textContent = "🍬 1단계(제1관) 완료 특별 보상 · 4인용 사다리타기 (기회 1회)";
       document.getElementById('ladder-title').textContent = "1단계 완료 기념: 미니 사탕 사다리타기";
       document.getElementById('ladder-desc').innerHTML = `제1관 6문제를 모두 통과했습니다! <b>4명이 탈 수 있는 사다리타기</b>에서<br>위쪽 <b>1번 ~ 4번 입구 중 딱 한 곳만</b> 선택하세요. (상품: 미니 사탕 1~3개 또는 꽝)`;
       document.getElementById('ladder-next-btn').textContent = "제2관 연결 금고로 이동하기 ▶";
       ladderPrizesShuffled = shuffleArray(["🍬 미니 사탕 1개", "🍬🍬 미니 사탕 2개", "🍬🍬🍬 미니 사탕 3개", "💀 꽝"]);
     } else {
-      document.getElementById('ladder-badge').textContent = "🥖 2단계(제2관) 최종 완주 보상 · 4인용 길쭉이 사다리타기 (기회 1회)";
+      document.getElementById('ladder-badge').textContent = "🥖 2단계(제2관) 최종 완주 특별 보상 · 4인용 사다리타기 (기회 1회)";
       document.getElementById('ladder-title').textContent = "2단계 최종 완주 기념: 길쭉이 사다리타기";
       document.getElementById('ladder-desc').innerHTML = `12관문을 모두 돌파한 영웅에게 주어지는 <b>4인용 길쭉이 사다리타기</b>입니다!<br>위쪽 <b>1번 ~ 4번 입구 중 딱 한 곳만</b> 선택하세요. (상품: 길쭉이 1~3개 또는 꽝)`;
       document.getElementById('ladder-next-btn').textContent = "🏆 내가 받은 전체 선물 & 최종 인증서 보기 ▶";
@@ -1956,9 +1876,9 @@
     prizeRow.innerHTML = [0, 1, 2, 3].map(i => `<div class="prize-tag" id="prize-tag-${i}">❓ 비밀 선물</div>`).join('');
 
     if (stageNum === 1) {
-      speakShortGhostLine("1단계 여섯 개의 방을 모두 통과했구나... 미니 사탕이 걸린 4인용 사다리타기에서 딱 한 번 운을 시험해 보아라...");
+      speakShortGhostLine("1단계 여섯 개의 방을 모두 통과했구나. 네 개의 통로 중 한 곳을 골라 보아라.");
     } else {
-      speakShortGhostLine("2단계까지 모두 완주하다니 대단하구나... 마지막 길쭉이 선물이 걸린 사다리타기를 선택해라...");
+      speakShortGhostLine("2단계까지 모두 완주하다니 대단하구나. 마지막 사다리 통로를 선택해 보아라.");
     }
   }
 
@@ -2044,11 +1964,11 @@
 
         if (prizeWon.includes('꽝')) {
           resText.innerHTML = `😱 아쉽습니다! ${currentLadderStage}단계 사다리 결과 <b>[${prizeWon}]</b>입니다!<br><span style="font-size:1rem; color:#ffcccc;">결과는 최종 선물 페이지에 함께 기록됩니다.</span>`;
-          speakShortGhostLine("크크큭... 꽝이 걸렸구나...");
+          speakShortGhostLine("아쉽게도 꽝이 나왔구나.");
         } else {
-          playWomanCrying();
+          playUnlockChime();
           resText.innerHTML = `🎉 축하합니다! ${currentLadderStage}단계 사다리 선물로 <b>[${prizeWon}]</b>을(를) 획득했습니다!<br><span style="font-size:1rem; color:#ffd54f;">(최종 탈출 완료 후 선물 결과 페이지에 자동 표시됩니다!)</span>`;
-          speakShortGhostLine(`축하한다... ${prizeWon} 선물을 손에 넣었구나...`);
+          speakShortGhostLine(`축하한다. ${prizeWon} 선물을 획득했구나.`);
         }
         resArea.classList.remove('hidden');
       }
@@ -2065,8 +1985,8 @@
   }
 
   /* ================= 랭킹 보드 & 학생 개별 기록 공유 링크 ================= */
-  const RANK_STORAGE_KEY = 'math_horror_escape_rankings_v4';
-  const ATTEMPT_STORAGE_KEY = 'math_horror_escape_attempts_v4';
+  const RANK_STORAGE_KEY = 'math_horror_escape_rankings_v5';
+  const ATTEMPT_STORAGE_KEY = 'math_horror_escape_attempts_v5';
 
   function getCleanBaseUrl() {
     return window.location.href.split('?')[0].split('#')[0];
@@ -2291,8 +2211,7 @@
     const rooms = getActiveRooms();
     const r = rooms[currentRoom];
 
-    // 방에 따라 다른 배경 테마(오르간, 웃음, 울음, 오르골, 시계, 천둥) 시작
-    const themeObj = roomSoundThemes[r.themeIdx % roomSoundThemes.length];
+    // 오르골 또는 으스스한 피아노 배경음 시작 (안내 태그는 삭제됨)
     startRoomThemeBGM(r.themeIdx);
 
     document.getElementById('play-section').classList.add('hidden');
@@ -2303,7 +2222,6 @@
 
     const interlude = document.getElementById('story-interlude');
     document.getElementById('interlude-badge').textContent = `🕯️ 제${currentStage}관 · ${currentRoom + 1}번째 방 입장`;
-    document.getElementById('interlude-bgm-pill').textContent = themeObj.label;
     document.getElementById('interlude-title').textContent = `${currentRoom + 1}번 방: ${r.title}`;
     interlude.classList.remove('hidden');
 
@@ -2358,7 +2276,7 @@
     const msg = document.getElementById('status-msg');
 
     if (num === r.answer) {
-      playWomanCrying();
+      playUnlockChime();
       wrongStreak = 0;
       updateStrikeUI();
 
@@ -2380,13 +2298,11 @@
           showRoomStoryInterlude();
         }, 850);
       } else if (currentStage === 1) {
-        // ★ 1단계(6문제) 모두 완료 후 사다리타기 실행! ★
         stopProblemTensionEffects();
         setTimeout(() => {
           openLadderGame(1);
         }, 850);
       } else {
-        // ★ 2단계(6문제) 모두 완료 후 사다리타기 실행! ★
         stopProblemTensionEffects();
         setTimeout(() => {
           openLadderGame(2);
@@ -2458,7 +2374,7 @@
       };
     }
     document.getElementById('g-0').focus();
-    speakShortGhostLine("1단계 사다리 보상을 받았구나... 이제 방금 모은 여섯 자리 번호를 입력해 지하 제2관의 문을 열어라...");
+    speakShortGhostLine("제1관을 통과했구나. 방금 모은 여섯 자리 번호를 입력해 지하 제2관의 문을 열어라.");
   }
 
   function unlockStage2Gate() {
@@ -2513,7 +2429,6 @@
     }, 1000);
   }
 
-  /* ★ 최종 획득 선물 결과 페이지 & 인증서 출력 ★ */
   function finishGame(success) {
     clearInterval(timerInterval);
     stopProblemTensionEffects();
@@ -2533,7 +2448,6 @@
     const um = Math.floor(usedSec / 60);
     const us = usedSec % 60;
 
-    // 획득한 선물 결과 카드 채우기
     document.getElementById('gift-grid').innerHTML = `
       <div class="gift-card">
         <div style="font-size:0.95rem; color:#ffcccc;">1단계 완료 사다리 보상</div>
@@ -2565,10 +2479,10 @@
       const shareUrl = `${baseUrl}?sid=${encodeURIComponent(window.studentId)}&sname=${encodeURIComponent(window.studentName)}&sec=${usedSec}&score=${finalScore}`;
       window.currentShareUrl = shareUrl;
 
-      document.getElementById('end-title').textContent = `🏆 탈출 성공! 현재 전체 ${myRank}등!`;
+      document.getElementById('end-title').textContent = `🏆 간식 금고 탈출 성공! 현재 전체 ${myRank}등!`;
 
       document.getElementById('cert-box').innerHTML = `
-        <div style="color:#ffd54f; font-size:1.3rem; margin-bottom:8px;"><b>[ 공식 간식 선물 교환 및 랭킹 인증서 ]</b></div>
+        <div style="color:#ffd54f; font-size:1.3rem; margin-bottom:8px;"><b>[ 공식 간식 금고 선물 교환 및 랭킹 인증서 ]</b></div>
         생존자: <b>${window.playerInfo}</b> (${currentAttemptNum}차 도전 / 현재 순위: <b style="color:#ffd54f;">${myRank}등</b>)<br>
         최종 환산 점수: <span class="math-num">${finalScore}점</span> / 탈출 소요 시간: <b>${um}분 ${us}초</b><br>
         힌트 사용: <b>${hintCount}회</b> / 오답 페널티: <b>${penaltyCount}회</b><br><br>
@@ -2582,10 +2496,10 @@
         <button class="btn-copy-link" onclick="copyMyRecordLink()">📋 내 기록 랭킹 링크 복사해서 1등 도전하기</button>
       `;
     } else {
-      speakShortGhostLine("시간이 끝났다... 보상 금고도, 너도 영원히 이 어둠 속에 갇히는 거야...");
+      speakShortGhostLine("제한 시간이 끝났다. 간식 금고가 영원히 잠겨버렸구나.");
       renderRankingTables();
-      document.getElementById('end-title').textContent = "시간 초과... 금고가 영원히 잠겼습니다";
-      document.getElementById('end-desc').textContent = "45분이 지나 모든 교실의 봉인이 완료되었습니다. (중간에 획득한 1단계 사다리 선물은 위 표에서 확인하세요!)";
+      document.getElementById('end-title').textContent = "시간 초과... 간식 금고가 잠겼습니다";
+      document.getElementById('end-desc').textContent = "45분이 지나 모든 교실의 봉인이 완료되었습니다.";
       document.getElementById('cert-box').innerHTML = `도전자: <b>${window.playerInfo}</b> (${currentAttemptNum}차 도전)<br>달성률: ${stage1Digits.length + stage2Digits.length} / 12 관문 통과`;
     }
 
@@ -2716,7 +2630,7 @@
         "  · 기울어진 피라미드 석판(이등변삼각형): 9\n" +
         "  · 꺼져버린 촛불의 방(촛불 넌센스): 7\n" +
         "  · 운명의 동전과 주사위(확률): 5\n" +
-        "  · 황금 금고 앞 수수께끼(달리기 2등): 2"
+        "  · 금고 앞 마지막 수수께끼(달리기 2등): 2"
       );
     } else if (pin !== null) {
       alert("비밀번호가 일치하지 않습니다.");
